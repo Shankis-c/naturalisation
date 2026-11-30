@@ -244,7 +244,7 @@ var PREFECTURE_QUESTIONS = [
       },
       {
         q: "Connaissez-vous les candidats aux élections municipales à Bordeaux ?",
-        r: "Question d'actualité locale — renseignez-vous sur les candidats en lice et les grandes lignes de leur programme avant votre entretien.",
+        r: "Question d'actualité locale — les dernières élections municipales ont eu lieu en mars 2026 : renseignez-vous sur le maire élu de Bordeaux et sur les grandes lignes de son programme avant votre entretien.",
         conseil: "Cette question évalue votre intégration locale concrète. Connaître le nom du maire actuel de Bordeaux et des principaux candidats montre que vous vous sentez concernée par la vie de votre ville. Consultez Sud Ouest ou bordeaux.fr pour vous préparer."
       }
     ]
@@ -320,7 +320,7 @@ var PREFECTURE_QUESTIONS = [
       },
       {
         q: "Que représentent pour vous les valeurs de la France ? Qu'est-ce que la IVe République ?",
-        r: "Les valeurs fondamentales de la France sont la liberté, l'égalité et la fraternité, auxquelles s'ajoutent la laïcité et la démocratie. La IVe République (1946-1958) a succédé à la Libération. Elle a instauré le droit de vote des femmes et construit l'État-providence, mais a été fragilisée par une instabilité gouvernementale chronique et la guerre d'Algérie, ce qui a conduit à l'avènement de la Ve République.",
+        r: "Les valeurs fondamentales de la France sont la liberté, l'égalité et la fraternité, auxquelles s'ajoutent la laïcité et la démocratie. La IVe République (1946-1958) a succédé à la Libération. Son préambule de 1946 garantit l'égalité entre les femmes et les hommes, et elle a construit l'État-providence, mais a été fragilisée par une instabilité gouvernementale chronique et la guerre d'Algérie, ce qui a conduit à l'avènement de la Ve République.",
         conseil: "Distinguez bien les valeurs (intemporelles) de l'histoire institutionnelle. Sur la IVe République, retenez : 1946-1958, droit de vote des femmes, instabilité politique, remplacée par la Ve sous de Gaulle."
       },
       {
@@ -345,7 +345,7 @@ var PREFECTURE_QUESTIONS = [
       },
       {
         q: "Pouvez-vous me parler des rois de la monarchie absolue en France ?",
-        r: "La monarchie absolue en France a atteint son apogée avec Louis XIV (le Roi-Soleil, 1643-1715), qui a incarné la toute-puissance royale avec la formule 'L'État c'est moi' et construit Versailles. Avant lui, Louis XIII et Richelieu ont centralisé le pouvoir. Louis XV et Louis XVI ont suivi, ce dernier étant guillotiné lors de la Révolution de 1789 qui a mis fin à la monarchie absolue.",
+        r: "La monarchie absolue en France a atteint son apogée avec Louis XIV (le Roi-Soleil, 1643-1715), qui a incarné la toute-puissance royale avec la formule qu'on lui attribue, 'L'État c'est moi', et construit Versailles. Avant lui, Louis XIII et Richelieu ont centralisé le pouvoir. Louis XV et Louis XVI ont suivi, ce dernier étant guillotiné lors de la Révolution de 1789 qui a mis fin à la monarchie absolue.",
         conseil: "Louis XIV est le personnage central à maîtriser. Retenez : Versailles, 'L'État c'est moi', le Roi-Soleil. Louis XVI et la Révolution de 1789 sont le point final de cette période."
       },
       {
@@ -647,7 +647,7 @@ var PREFECTURE_QUESTIONS = [
       },
       {
         q: "Qui a mis en place la loi sur l'IVG et en quelle année ?",
-        r: "La loi légalisant l'interruption volontaire de grossesse a été portée par Simone Veil, alors ministre de la Santé, et adoptée le 17 janvier 1975. Elle a été défendue avec courage devant une Assemblée nationale majoritairement hostile, dans un discours resté historique.",
+        r: "La loi légalisant l'interruption volontaire de grossesse a été portée par Simone Veil, alors ministre de la Santé, et promulguée le 17 janvier 1975. Elle a été défendue avec courage devant une Assemblée nationale majoritairement hostile, dans un discours resté historique.",
         conseil: "Retenez : Simone Veil, 1975. Mentionner le courage de Simone Veil face à une assemblée hostile montre que vous connaissez le contexte, pas seulement la date. C'est ce qui fait la différence."
       },
       {
@@ -662,7 +662,7 @@ var PREFECTURE_QUESTIONS = [
       },
       {
         q: "À quel âge la scolarité est-elle obligatoire en France ?",
-        r: "En France, l'instruction est obligatoire de 3 à 16 ans depuis la loi de 2019. Elle débute à l'école maternelle (3 ans) et se termine à la fin du collège ou du lycée professionnel (16 ans). Elle peut être assurée dans un établissement scolaire ou à domicile.",
+        r: "En France, l'instruction est obligatoire de 3 à 16 ans depuis la loi de 2019. Elle débute à l'école maternelle (3 ans) et se termine à la fin du collège ou du lycée professionnel (16 ans). Elle se fait à l'école ou, sur autorisation, en famille.",
         conseil: "Retenez : 3 ans et 16 ans depuis 2019. Avant cette loi, l'obligation débutait à 6 ans. Mentionner cette évolution récente montre que vous suivez les réformes de l'éducation française."
       },
       {
@@ -741,7 +741,7 @@ var PREFECTURE_QUESTIONS = [
       },
       {
         q: "Qu'est-ce que l'Union Européenne ?",
-        r: "L'UE est une union politique et économique de 27 États membres. Elle a été fondée progressivement après 1945 pour assurer la paix et la prospérité en Europe. La France en est un membre fondateur. L'euro est la monnaie commune à 20 pays membres.",
+        r: "L'UE est une union politique et économique de 27 États membres. Elle a été fondée progressivement après 1945 pour assurer la paix et la prospérité en Europe. La France en est un membre fondateur. L'euro est la monnaie commune à 21 pays membres.",
         conseil: "La France est fière de son rôle fondateur dans l'UE. Montrez que vous comprenez et appréciez cette dimension."
       }
     ]

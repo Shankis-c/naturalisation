@@ -20,8 +20,8 @@
 <script>try{var l=localStorage;if(l.getItem('cap_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');if(l.getItem('cap_contrast')==='high')document.documentElement.setAttribute('data-contrast','high');}catch(e){}</script>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Livret du Citoyen : Parcours Découverte pour Apprendre l&#x27;Essentiel</title>
-<meta name="description" content="Partez de zéro : 5 niveaux courts d'après le Livret du citoyen (mai 2026) avec leçons, exercices et pages du livret, avant de passer aux quiz de naturalisation."/>
+<title>Livret du Citoyen 2026 : Résumé par Chapitre et Fiches de Révision</title>
+<meta name="description" content="Résumé gratuit du Livret du citoyen 2026 (édition mai 2026), chapitre par chapitre, avec les numéros de page, des fiches de révision et un parcours pour apprendre en jouant."/>
 <meta name="author" content="Cap Naturalisation"/>
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"/>
 <meta name="theme-color" content="#0d2b5e"/>
@@ -33,8 +33,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black"/>
 <link rel="canonical" href="https://cap-naturalisation.fr/livret-citoyen.html"/>
 <meta property="og:type" content="website"/>
-<meta property="og:title" content="Livret du Citoyen : Parcours Découverte pour Apprendre l&#x27;Essentiel"/>
-<meta property="og:description" content="Partez de zéro : 5 niveaux courts d'après le Livret du citoyen (mai 2026) avec leçons, exercices et pages du livret, avant de passer aux quiz de naturalisation."/>
+<meta property="og:title" content="Livret du Citoyen 2026 : Résumé par Chapitre et Fiches de Révision"/>
+<meta property="og:description" content="Résumé gratuit du Livret du citoyen 2026 (édition mai 2026), chapitre par chapitre, avec les numéros de page, des fiches de révision et un parcours pour apprendre en jouant."/>
 <meta property="og:url" content="https://cap-naturalisation.fr/livret-citoyen.html"/>
 <meta property="og:image" content="https://cap-naturalisation.fr/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
@@ -42,8 +42,8 @@
 <meta property="og:locale" content="fr_FR"/>
 <meta property="og:site_name" content="Cap Naturalisation"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="Livret du Citoyen : Parcours Découverte pour Apprendre l&#x27;Essentiel"/>
-<meta name="twitter:description" content="Partez de zéro : 5 niveaux courts d'après le Livret du citoyen (mai 2026) avec leçons, exercices et pages du livret, avant de passer aux quiz de naturalisation."/>
+<meta name="twitter:title" content="Livret du Citoyen 2026 : Résumé par Chapitre et Fiches de Révision"/>
+<meta name="twitter:description" content="Résumé gratuit du Livret du citoyen 2026 (édition mai 2026), chapitre par chapitre, avec les numéros de page, des fiches de révision et un parcours pour apprendre en jouant."/>
 <meta name="twitter:image" content="https://cap-naturalisation.fr/og-image.png"/>
 <link rel="icon" type="image/x-icon" href="favicon.ico"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -61,45 +61,55 @@
 <div class="app-shell">
 <aside class="app-sidebar" id="appSidebar">
   <div class="side-hd">
-    <a class="brand" href="index.html" aria-label="Cap Naturalisation, retour à l'accueil">
+    <a class="brand" href="./" aria-label="Cap Naturalisation, retour à l'accueil">
       <img class="brand-logo" src="icons/logo.png" width="34" height="34" alt="" />
       <span class="brand-txt"><span class="brand-name">Cap Naturalisation</span><span class="brand-sub">Naturalisation &amp; examen civique</span></span>
     </a>
   </div>
   <nav class="side-nav" aria-label="Navigation principale">
-    <a class="side-nav-btn" data-view="home" href="index.html"><span class="nb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span><span>Accueil</span></a>
-    <a class="side-nav-btn" data-view="aide" href="comment-utiliser.html"><span class="nb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg></span><span>Comment utiliser</span></a>
+    <a class="side-nav-btn" data-view="home" href="./"><span class="nb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span><span>Accueil</span></a>
+    <a class="side-nav-btn" data-view="parcours" href="parcours-naturalisation.html"><span class="nb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg></span><span>Mon parcours</span><span class="nb-new">Nouveau</span></a>
+    <div class="side-group has-active" role="group" aria-labelledby="sg-learn">
+      <div class="side-grp" id="sg-learn" tabindex="0">Apprendre</div>
+      <div class="side-menu">
+      <a class="side-nav-btn active" data-view="livret" href="livret-citoyen.html" aria-current="page"><span class="nb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></span><span>Livret du citoyen</span></a>
+      <a class="side-nav-btn" data-view="revision" href="revision-naturalisation.html"><span class="nb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></span><span>Fiches de révision</span></a>
+      </div>
+    </div>
     <div class="side-group" role="group" aria-labelledby="sg-train">
       <div class="side-grp" id="sg-train" tabindex="0">S'entraîner</div>
       <div class="side-menu">
-      <a class="side-nav-btn" data-view="quiz" href="quiz-naturalisation.html"><span class="nb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><span>Quiz</span></a>
-      <a class="side-nav-btn" data-view="theme-quiz" href="quiz-par-theme.html"><span class="nb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span>Thèmes</span></a>
-      <a class="side-nav-btn" data-view="oral" href="entrainement-oral.html"><span class="nb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></span><span>Oral</span></a>
-      <a class="side-nav-btn" data-view="revision" href="revision-naturalisation.html"><span class="nb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></span><span>Révision</span></a>
-      </div>
-    </div>
-    <div class="side-group" role="group" aria-labelledby="sg-interview">
-      <div class="side-grp" id="sg-interview" tabindex="0">Entretien</div>
-      <div class="side-menu">
-      <a class="side-nav-btn" data-view="interview" href="entretien-naturalisation.html"><span class="nb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg></span><span>Entretien</span></a>
-      <a class="side-nav-btn" data-view="prefecture" href="questions-par-prefecture.html"><span class="nb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-7 10 7z"/></svg></span><span>Préfecture</span></a>
-      <a class="side-nav-btn" data-view="mon-entretien" href="jour-j.html"><span class="nb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span>Jour J</span></a>
+      <a class="side-nav-btn" data-view="quiz" href="quiz-naturalisation.html"><span class="nb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><span>Quiz naturalisation</span></a>
+      <a class="side-nav-btn" data-view="test" href="test-nationalite-francaise.html"><span class="nb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span>Test de nationalité</span></a>
+      <a class="side-nav-btn" data-view="theme-quiz" href="quiz-par-theme.html"><span class="nb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg></span><span>Quiz par thème</span></a>
       </div>
     </div>
     <div class="side-group" role="group" aria-labelledby="sg-civic">
       <div class="side-grp" id="sg-civic" tabindex="0">Examen civique</div>
       <div class="side-menu">
-      <a class="side-nav-btn" data-view="examen-civique" href="examen-civique.html"><span class="nb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-7 10 7z"/></svg></span><span>CSP / CR</span></a>
-      <a class="side-nav-btn active" data-view="livret" href="livret-citoyen.html" aria-current="page"><span class="nb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></span><span>Livret du citoyen</span></a>
+      <a class="side-nav-btn" data-view="examen-civique" href="examen-civique.html"><span class="nb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-7 10 7z"/></svg></span><span>Comprendre l'examen</span></a>
+      <a class="side-nav-btn" data-view="civique-quiz" href="quiz-examen-civique.html"><span class="nb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span>Simulation 40 questions</span></a>
+      <a class="side-nav-btn" data-view="examen-csp" href="examen-civique-csp.html"><span class="nb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-1.5 1.7-2 3-2s2.5.5 3 2M14 10h4M14 13h3"/></svg></span><span>Questions CSP</span></a>
+      <a class="side-nav-btn" data-view="examen-cr" href="examen-civique-cr.html"><span class="nb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-1.5 1.7-2 3-2s2.5.5 3 2M14 10h4M14 13h3"/></svg></span><span>Questions CR</span></a>
+      </div>
+    </div>
+    <div class="side-group" role="group" aria-labelledby="sg-interview">
+      <div class="side-grp" id="sg-interview" tabindex="0">Entretien</div>
+      <div class="side-menu">
+      <a class="side-nav-btn" data-view="interview" href="entretien-naturalisation.html"><span class="nb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg></span><span>Préparer l'entretien</span></a>
+      <a class="side-nav-btn" data-view="oral" href="entrainement-oral.html"><span class="nb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></span><span>Entraînement oral</span></a>
+      <a class="side-nav-btn" data-view="prefecture" href="questions-par-prefecture.html"><span class="nb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-7 10 7z"/></svg></span><span>Questions par préfecture</span></a>
+      <a class="side-nav-btn" data-view="mon-entretien" href="jour-j.html"><span class="nb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span>Mon jour J</span></a>
       </div>
     </div>
     <div class="side-group" role="group" aria-labelledby="sg-follow">
       <div class="side-grp" id="sg-follow" tabindex="0">Mon suivi</div>
       <div class="side-menu">
+      <a class="side-nav-btn" data-view="dashboard" href="mon-bilan.html"><span class="nb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span>Mon bilan</span></a>
       <a class="side-nav-btn" data-view="favoris" href="mes-favoris.html"><span class="nb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/></svg></span><span>Favoris</span><span class="nb-badge" id="sb-fav-badge">0</span></a>
-      <a class="side-nav-btn" data-view="dashboard" href="mon-bilan.html"><span class="nb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span>Bilan</span></a>
       </div>
     </div>
+    <a class="side-nav-btn nav-help" data-view="aide" href="comment-utiliser.html" aria-label="Comment utiliser le site" data-tip="Comment utiliser le site"><span class="nb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg></span><span class="nh-txt">Comment utiliser le site</span></a>
   </nav>
   <div class="side-actions side-cta-wrap">
     <button type="button" class="side-cta install" data-install hidden onclick="installApp('sidebar')">📲 Installer l'application</button>
@@ -126,12 +136,11 @@
 
   <div class="view active" id="view-livret">
     <div class="page-hd">
-      <div class="page-eyebrow">Pour partir de zéro · d'après le Livret du citoyen (mai 2026)</div>
-      <h1>Parcours découverte : <span>apprendre l'essentiel</span></h1>
+      <div class="page-eyebrow">Édition mai 2026 · ministère de l'Intérieur</div>
+      <h1>Livret du citoyen 2026 : <span>le résumé par chapitre</span></h1>
     </div>
     <div id="lv-landing">
-      <div class="pc-intro"><p>Vous ne connaissez rien ? Suivez les 5 niveaux : une leçon courte, quelques exercices faciles, puis vous êtes prêt(e) pour les quiz de naturalisation. Chaque point renvoie à la page du livret officiel.</p></div>
-      <div id="pc-path"></div>
+      <div class="pc-intro"><p>Le Livret du citoyen est le document officiel à connaître pour l'examen civique et l'entretien de naturalisation. Lisez le résumé ci-dessous, révisez avec les fiches, puis apprenez-le case par case dans le <a href="parcours-naturalisation.html"><strong>parcours de naturalisation</strong></a> (leçons, quiz, mises en situation, chronologies).</p><p><a class="btn" href="parcours-naturalisation.html">▶ Commencer le parcours</a></p></div>
       <h2 class="pc-h2">S'entraîner avec les fiches</h2>
       <div class="quiz-landing-wrap">
         <div class="ql-badge">📖 Chaque carte indique la page du livret</div>
@@ -141,6 +150,144 @@
         <div class="lv-btns"><button class="btn btn-outline" onclick="lvRead()">📖 &nbsp;Lire les fiches</button></div>
         <div class="lv-note" id="lv-rev"></div>
       </div>
+<section class="lv-sum" aria-labelledby="lv-sum-t">
+        <h2 id="lv-sum-t" class="pc-h2">Le Livret du citoyen 2026, chapitre par chapitre</h2>
+        <p>Les points essentiels des 5 parties du livret officiel, reformulés simplement, avec le numéro de page pour retrouver chaque passage.</p>
+        <nav class="seo-links" aria-label="Parties du livret"><a class="seo-link" href="#lv-p1">Principes et valeurs de la République</a><a class="seo-link" href="#lv-p2">Le système institutionnel et politique</a><a class="seo-link" href="#lv-p3">Droits et devoirs</a><a class="seo-link" href="#lv-p4">Histoire, géographie et culture</a><a class="seo-link" href="#lv-p5">Vivre dans la société française</a></nav>
+        <h2 class="lv-part" id="lv-p1">Partie 1 · Principes et valeurs de la République</h2>
+        <article class="lv-chap" id="lv-1a"><h3>La devise et les symboles</h3>
+          <p><strong>La devise.</strong> « Liberté, égalité, fraternité » : ce sont les valeurs fondatrices de la République, des repères communs pour vivre ensemble. La devise est inscrite au fronton des bâtiments publics (mairies, préfectures…). <span class="lv-pg">p. 6</span></p>
+          <p><strong>Liberté.</strong> Chacun est libre de ses choix, de ses opinions, de sa manière de penser et de vivre. L’article 4 de la Déclaration des droits de l’homme et du citoyen (1789) la définit : « la liberté consiste à pouvoir faire tout ce qui ne nuit pas à autrui ». <span class="lv-pg">p. 6</span></p>
+          <p><strong>Égalité.</strong> Tous les citoyens ont les mêmes droits, quels que soient leur sexe, leur origine, leur religion, leurs opinions ou leur orientation sexuelle. L’égalité femmes-hommes est inscrite dans la Constitution depuis 1946 et s’applique partout : travail, santé, éducation. <span class="lv-pg">p. 6</span></p>
+          <p><strong>Les discriminations.</strong> Discriminer, c’est traiter une personne moins bien qu’une autre dans une situation comparable (logement, travail, loisirs…) à cause de son origine, son sexe, son âge, sa religion, son apparence… C’est puni par la loi. L’État lutte contre le sexisme, le racisme, l’antisémitisme et la haine anti-LGBT+. <span class="lv-pg">p. 6</span></p>
+          <p><strong>Fraternité.</strong> Voir en l’autre un semblable malgré les différences. Elle se traduit par la solidarité : la Sécurité sociale, les impôts qui financent les services publics, les cotisations qui paient les retraites, l’engagement dans une association. <span class="lv-pg">p. 7</span></p>
+          <p><strong>Les symboles.</strong> Le 14 juillet (fête nationale depuis 1880), La Marseillaise (écrite par Rouget de Lisle en 1792), le drapeau bleu-blanc-rouge (officiel depuis 1794), Marianne au bonnet phrygien et la langue française. Le coq n’a pas de statut officiel mais symbolise fierté, courage et vigilance. <span class="lv-pg">p. 8</span></p>
+        </article>
+        <article class="lv-chap" id="lv-1b"><h3>Les principes de la République</h3>
+          <p><strong>Article 1er de la Constitution.</strong> « La France est une République indivisible, laïque, démocratique et sociale. » La Constitution du 4 octobre 1958 est tout en haut de la hiérarchie des normes : elle est au-dessus des lois. <span class="lv-pg">p. 10</span></p>
+          <p><strong>Indivisible.</strong> Aucun individu ni groupe ne décide à la place de tous les Français. Partout, en métropole et outre-mer, les mêmes lois s’appliquent et il n’y a qu’une langue officielle : le français. <span class="lv-pg">p. 10</span></p>
+          <p><strong>Laïque.</strong> La laïcité, célébrée le 9 décembre, garantit la liberté de conscience : avoir une religion, ne pas en avoir, en changer. Elle garantit le libre exercice des cultes dans le respect de l’ordre public et impose la neutralité de l’État (loi de 1905). <span class="lv-pg">p. 10</span></p>
+          <p><strong>Prosélytisme et blasphème.</strong> Chercher à convaincre quelqu’un d’adopter sa religion est permis sans violence ni pression, mais interdit dans les services publics. Le blasphème n’est pas un délit : on peut critiquer une religion. Les limites de la liberté d’expression : diffamation, injures, incitation à la haine, négationnisme. <span class="lv-pg">p. 11</span></p>
+          <p><strong>La laïcité selon les lieux.</strong> Dans la rue, on peut porter un signe religieux, mais il est interdit de cacher son visage (loi du 11 octobre 2010). Les agents publics doivent être neutres ; les usagers peuvent porter un signe religieux mais ne peuvent pas exiger d’adapter le service à leur religion. <span class="lv-pg">p. 12</span></p>
+          <p><strong>Au travail et à l’école.</strong> Dans une entreprise privée, le règlement intérieur peut limiter les signes religieux si c’est justifié. À l’école publique, les signes religieux ostensibles sont interdits (loi du 15 mars 2004) ; les signes discrets sont permis. On ne peut pas refuser un cours pour raison religieuse. <span class="lv-pg">p. 13</span></p>
+          <p><strong>Démocratique et sociale.</strong> La souveraineté appartient au peuple, qui l’exerce par ses représentants et par référendum (article 3). Sociale : l’État favorise l’égalité des chances par l’école gratuite, le logement social, le RSA et la Sécurité sociale. <span class="lv-pg">p. 14</span></p>
+        </article>
+        <h2 class="lv-part" id="lv-p2">Partie 2 · Le système institutionnel et politique</h2>
+        <article class="lv-chap" id="lv-2a"><h3>Démocratie et État de droit</h3>
+          <p><strong>L’État de droit.</strong> La loi s’impose à tous, y compris à l’État. La démocratie, c’est « le gouvernement du peuple, par le peuple et pour le peuple » (article 2). La Constitution se modifie par référendum ou par le Parlement réuni en Congrès. <span class="lv-pg">p. 16</span></p>
+          <p><strong>Trois pouvoirs séparés.</strong> Législatif : voter les lois (députés et sénateurs). Exécutif : définir la politique et appliquer les lois (gouvernement). Judiciaire : rendre la justice (juges). Les partis politiques sont libres. <span class="lv-pg">p. 16</span></p>
+          <p><strong>Le Président de la République.</strong> Chef de l’État et des armées, élu au suffrage universel direct pour 5 ans, renouvelable une fois. Il nomme le Premier ministre et, sur sa proposition, les ministres. Il faut 500 parrainages d’élus pour être candidat. <span class="lv-pg">p. 16</span></p>
+          <p><strong>Le Parlement.</strong> Il vote les lois et contrôle le gouvernement. Assemblée nationale : 577 députés élus au suffrage direct pour 5 ans. Sénat : 348 sénateurs élus au suffrage indirect pour 6 ans. <span class="lv-pg">p. 16</span></p>
+          <p><strong>Justice et Conseil constitutionnel.</strong> Les juges règlent les litiges et sanctionnent les infractions. Le Conseil constitutionnel vérifie que les lois respectent la Constitution et contrôle la régularité des élections nationales. <span class="lv-pg">p. 17</span></p>
+          <p><strong>Le droit de vote.</strong> Suffrage universel masculin en 1848 ; les femmes votent depuis 1944 (premier vote en 1945). Pour voter : être français (ou européen pour les municipales et européennes), avoir 18 ans, ses droits civiques, et être inscrit sur les listes. Le vote est personnel et secret. <span class="lv-pg">p. 17</span></p>
+          <p><strong>Les élus locaux.</strong> Conseillers régionaux, conseillers départementaux, maire et conseillers municipaux sont élus pour 6 ans. Les grands électeurs (élus) élisent les sénateurs. <span class="lv-pg">p. 18</span></p>
+        </article>
+        <article class="lv-chap" id="lv-2b"><h3>L’organisation territoriale</h3>
+          <p><strong>La décentralisation.</strong> L’État confie des compétences à des collectivités territoriales : communes, départements, régions et collectivités d’outre-mer. Dans ces territoires, l’État est représenté par les préfets. <span class="lv-pg">p. 19</span></p>
+          <p><strong>Les communes.</strong> 34 875 communes au 1er janvier 2025. Chacune est gérée par un maire et un conseil municipal élus pour 6 ans. Elles s’occupent des écoles primaires, de l’état civil (naissances, mariages, décès), du sport et de la culture. <span class="lv-pg">p. 19</span></p>
+          <p><strong>Les départements.</strong> 101 départements : 96 en métropole et 5 outre-mer. Le plus récent est Mayotte (2011). Ils gèrent les collèges, l’action sociale, la protection de l’enfance, l’aide aux personnes âgées et les routes départementales. <span class="lv-pg">p. 19</span></p>
+          <p><strong>Les régions.</strong> 18 régions : 13 en métropole et 5 outre-mer. Elles gèrent les lycées, les transports publics, le développement économique et la formation professionnelle. <span class="lv-pg">p. 19</span></p>
+          <p><strong>L’outre-mer.</strong> 12 territoires : 5 sont à la fois départements et régions (Guadeloupe, Martinique, Guyane, La Réunion, Mayotte) et 7 sont des collectivités à statut particulier (Nouvelle-Calédonie, Polynésie française, Saint-Martin, Saint-Barthélemy…). <span class="lv-pg">p. 20</span></p>
+        </article>
+        <article class="lv-chap" id="lv-2c"><h3>L’Union européenne</h3>
+          <p><strong>Aux origines.</strong> La France est un pays fondateur. Après la CECA (1951), le traité de Rome crée en 1957 la Communauté économique européenne entre six pays, pour garantir la paix après la Seconde Guerre mondiale. <span class="lv-pg">p. 22</span></p>
+          <p><strong>L’Union européenne.</strong> Créée en 1992 par le traité de Maastricht, elle compte aujourd’hui 27 États. La Charte des droits fondamentaux de l’Union (2000) protège les droits des personnes. Le drapeau compte 12 étoiles. <span class="lv-pg">p. 22</span></p>
+          <p><strong>La citoyenneté européenne.</strong> Depuis 1992, les Français sont aussi citoyens européens. Ils élisent tous les 5 ans les députés du Parlement européen, qui siège à Strasbourg. Ils peuvent circuler, travailler, étudier et s’installer dans l’Union. <span class="lv-pg">p. 23</span></p>
+          <p><strong>Les symboles européens.</strong> Hymne : l’Ode à la joie de Beethoven. Devise : « Unie dans la diversité ». Journée de l’Europe : le 9 mai (déclaration Schuman de 1950). L’euro circule depuis le 1er janvier 2002, partagé avec 20 autres pays. <span class="lv-pg">p. 23</span></p>
+          <p><strong>Les institutions.</strong> La Commission européenne, organe exécutif, siège à Bruxelles. La Banque centrale européenne est installée à Francfort depuis 1998. <span class="lv-pg">p. 23</span></p>
+        </article>
+        <h2 class="lv-part" id="lv-p3">Partie 3 · Droits et devoirs</h2>
+        <article class="lv-chap" id="lv-3a"><h3>Les droits fondamentaux</h3>
+          <p><strong>Où sont écrits nos droits ?.</strong> Dans la Constitution de 1958, la Déclaration des droits de l’homme et du citoyen de 1789, le préambule de 1946, la Charte de l’environnement de 2004 et la Convention européenne des droits de l’homme. Les lois sont sur legifrance.gouv.fr. <span class="lv-pg">p. 25</span></p>
+          <p><strong>Penser, croire, s’exprimer.</strong> Chacun est libre de croire, de douter, d’adhérer à un parti. La liberté d’expression a des limites : appels à la violence, insultes, menaces et propos haineux sont interdits, y compris sur les réseaux sociaux. <span class="lv-pg">p. 26</span></p>
+          <p><strong>Presse et libre circulation.</strong> La presse est libre mais ne peut ni diffamer ni inciter à des crimes. On circule librement en France et dans l’espace Schengen (25 États de l’UE et 4 États associés : Norvège, Islande, Suisse, Liechtenstein). Un mineur qui voyage sans ses parents a besoin d’une autorisation de sortie du territoire. <span class="lv-pg">p. 27</span></p>
+          <p><strong>Vie privée et dignité.</strong> Le secret médical, l’intimité et le droit à l’image sont protégés : interdit de filmer ou photographier quelqu’un sans son accord dans un lieu privé. Une personne ne doit jamais être traitée comme un objet : esclavage, torture et travail forcé sont interdits. <span class="lv-pg">p. 28</span></p>
+          <p><strong>Disposer de son corps.</strong> Contraception garantie, y compris pour les mineurs. Depuis le 8 mars 2024, la liberté de recourir à l’IVG est dans la Constitution. La PMA est ouverte à toutes les femmes (loi de 2021). La GPA est interdite. Excision et mutilations sont des crimes. <span class="lv-pg">p. 29</span></p>
+          <p><strong>Sûreté et justice.</strong> Nul ne peut être arrêté sans raison légale. En garde à vue, on a le droit de se taire, d’avoir un avocat et de prévenir un proche. Toute personne est présumée innocente. Aides : aide juridictionnelle, Défenseur des droits (2011), maisons de justice et du droit. <span class="lv-pg">p. 30</span></p>
+          <p><strong>Droits politiques.</strong> Voter et être candidat, se réunir, manifester (après déclaration préalable), créer ou rejoindre une association (loi du 1er juillet 1901). Chacun a aussi le droit de vivre dans un environnement sain (Charte de 2004). <span class="lv-pg">p. 31</span></p>
+        </article>
+        <article class="lv-chap" id="lv-3b"><h3>Obligations et devoirs</h3>
+          <p><strong>Trois types d’infractions.</strong> Contraventions (excès de vitesse, tapage) : amende, tribunal de police. Délits (vol, fraude, harcèlement) : jusqu’à 10 ans de prison, tribunal correctionnel. Crimes (meurtre, viol, terrorisme) : jusqu’à la perpétuité, cour d’assises ou cour criminelle. <span class="lv-pg">p. 32</span></p>
+          <p><strong>Respecter les institutions.</strong> Respecter les agents publics, les élus et les juges. Refuser d’obéir à un policier ou un gendarme est un délit. L’outrage au drapeau ou à l’hymne est puni. Les décisions de justice s’imposent à tous. <span class="lv-pg">p. 33</span></p>
+          <p><strong>Participer à la démocratie.</strong> Voter n’est pas obligatoire mais c’est un devoir civique. Les résultats des élections s’imposent à tous, quelles que soient ses opinions. <span class="lv-pg">p. 34</span></p>
+          <p><strong>Payer ses impôts.</strong> Chaque résident contribue selon ses moyens aux services publics (article 13 de la DDHC). Toute personne majeure doit déclarer ses revenus chaque année ; une fausse déclaration est sanctionnée. <span class="lv-pg">p. 34</span></p>
+          <p><strong>Défendre la Nation.</strong> Service militaire obligatoire supprimé en 1997. Dès 16 ans, il faut se faire recenser à la mairie pour la Journée défense et citoyenneté (JDC). Le service militaire volontaire (8 mois) forme les 18-25 ans éloignés de l’emploi, et depuis septembre 2026 un service national volontaire de 10 mois est proposé aux 18-25 ans. <span class="lv-pg">p. 35</span></p>
+          <p><strong>Environnement et éducation.</strong> Chacun doit protéger l’environnement (Charte de 2004). L’école est obligatoire de 3 à 16 ans et les parents transmettent les valeurs de la République à leurs enfants. <span class="lv-pg">p. 36</span></p>
+          <p><strong>Entraide.</strong> Porter secours à une personne en danger, sans se mettre en péril, est une obligation : la non-assistance à personne en danger est un délit. <span class="lv-pg">p. 36</span></p>
+        </article>
+        <article class="lv-chap" id="lv-an"><h3>La Déclaration de 1789 et la Charte</h3>
+          <p><strong>Article 1er de la DDHC.</strong> « Les hommes naissent et demeurent libres et égaux en droits. » Les distinctions sociales ne peuvent être fondées que sur l’utilité commune. <span class="lv-pg">p. 78</span></p>
+          <p><strong>Liberté et loi.</strong> Article 4 : la liberté, c’est faire tout ce qui ne nuit pas à autrui. Article 6 : la loi est l’expression de la volonté générale et doit être la même pour tous. <span class="lv-pg">p. 78</span></p>
+          <p><strong>Justice.</strong> Article 7 : nul ne peut être arrêté que dans les cas prévus par la loi. Article 9 : tout homme est présumé innocent jusqu’à ce qu’il ait été déclaré coupable. <span class="lv-pg">p. 78</span></p>
+          <p><strong>Opinions et expression.</strong> Article 10 : nul ne doit être inquiété pour ses opinions, même religieuses, si l’ordre public est respecté. Article 11 : la libre communication des pensées est l’un des droits les plus précieux. <span class="lv-pg">p. 78</span></p>
+          <p><strong>Impôt et pouvoirs.</strong> Article 13 : une contribution commune est indispensable, répartie selon les moyens de chacun. Article 16 : sans garantie des droits ni séparation des pouvoirs, il n’y a pas de Constitution. <span class="lv-pg">p. 78</span></p>
+          <p><strong>La Charte des droits et devoirs.</strong> Signée lors de la naturalisation, elle rappelle les symboles, les principes de la République et les droits et devoirs du citoyen : voter, concourir à la défense, participer aux jurys d’assises, payer impôts et cotisations. <span class="lv-pg">p. 79</span></p>
+        </article>
+        <h2 class="lv-part" id="lv-p4">Partie 4 · Histoire, géographie et culture</h2>
+        <article class="lv-chap" id="lv-4a"><h3>Histoire : des Francs à 1870</h3>
+          <p><strong>Le Moyen Âge.</strong> Clovis (466-511) unifie des royaumes francs et adopte le christianisme. Jeanne d’Arc (1412-1431) mène les troupes françaises pendant la guerre de Cent Ans contre l’Angleterre : elle est devenue une héroïne nationale. <span class="lv-pg">p. 39</span></p>
+          <p><strong>L’Ancien Régime.</strong> Monarchie absolue : le roi a tous les pouvoirs. Henri IV signe l’édit de Nantes (1598) qui met fin aux guerres de religion. Louis XIV, le Roi-Soleil (1643-1715), fait construire Versailles. Molière écrit L’Avare. <span class="lv-pg">p. 39</span></p>
+          <p><strong>Les Lumières.</strong> Rousseau, Voltaire, Diderot, Montesquieu défendent la tolérance, la liberté de pensée et le refus de l’arbitraire. Leurs idées inspirent la Révolution ; Montesquieu dénonce l’esclavage. <span class="lv-pg">p. 39</span></p>
+          <p><strong>La Révolution française.</strong> Le 14 juillet 1789, prise de la Bastille. La Déclaration des droits de l’homme et du citoyen est adoptée (La Fayette y contribue). Louis XVI est renversé en 1792 et guillotiné en 1793. La Première République commence en 1792 ; Robespierre dirige la Terreur. <span class="lv-pg">p. 40</span></p>
+          <p><strong>Le Premier Empire.</strong> Napoléon Bonaparte prend le pouvoir en 1799 et devient empereur en 1804. Il crée le Code civil, la Banque de France et les préfets. Il rétablit l’esclavage en 1802. Battu à Waterloo, il abdique en 1815. <span class="lv-pg">p. 41</span></p>
+          <p><strong>Monarchies et révolutions.</strong> Restauration (1815-1830) avec Louis XVIII puis Charles X ; Monarchie de Juillet (1830-1848) avec Louis-Philippe. La révolution de 1848 ouvre la Deuxième République. <span class="lv-pg">p. 41</span></p>
+          <p><strong>1848 : fin de l’esclavage.</strong> Victor Schoelcher rédige le décret d’abolition de l’esclavage (1848). La loi Taubira (2001) reconnaît la traite et l’esclavage comme crimes contre l’humanité ; on s’en souvient chaque 10 mai. Victor Hugo combat la misère et la peine de mort. <span class="lv-pg">p. 42</span></p>
+          <p><strong>Le Second Empire.</strong> Louis-Napoléon Bonaparte, élu président, fait un coup d’État en 1851 et devient Napoléon III en 1852. L’Empire prend fin en 1870 après la défaite contre la Prusse. <span class="lv-pg">p. 42</span></p>
+        </article>
+        <article class="lv-chap" id="lv-4p"><h3>Histoire : de 1870 à nos jours</h3>
+          <p><strong>La IIIe République (1870-1940).</strong> École gratuite (1881) puis laïque et obligatoire (1882) avec Jules Ferry. Grandes lois de liberté : presse (1881), syndicats (1884), associations (1901), séparation des Églises et de l’État (1905). <span class="lv-pg">p. 43</span></p>
+          <p><strong>La Première Guerre mondiale.</strong> De 1914 à 1918. Victoire de la France (Clemenceau) et de ses alliés. 1,45 million de morts français. L’armistice du 11 novembre 1918 est commémoré chaque année ; le traité de Versailles (1919) crée la Société des Nations. <span class="lv-pg">p. 43</span></p>
+          <p><strong>La Seconde Guerre mondiale.</strong> De 1939 à 1945, déclenchée par Hitler. La France est occupée en 1940. Les nazis exterminent des millions de Juifs : c’est la Shoah. Le régime de Vichy (Pétain) collabore avec l’Allemagne. <span class="lv-pg">p. 43</span></p>
+          <p><strong>Résistance et Libération.</strong> Le 18 juin 1940, de Gaulle appelle à résister depuis Londres (BBC). Jean Moulin unifie la Résistance. Débarquement en Normandie le 6 juin 1944, libération de Paris le 25 août 1944, capitulation allemande le 8 mai 1945. <span class="lv-pg">p. 44</span></p>
+          <p><strong>La Ve République.</strong> La IVe République (1946-1958) est instable. Adoptée par référendum le 28 septembre 1958 et promulguée le 4 octobre, la Constitution de la Ve République donne un exécutif fort. De Gaulle en est le premier Président. <span class="lv-pg">p. 45</span></p>
+          <p><strong>Décolonisation et Mai 68.</strong> La plupart des colonies deviennent indépendantes dans les années 1950-1960 ; deux guerres : Indochine (1946-1954) et Algérie (1954-1962). En mai 1968, étudiants et salariés obtiennent des avancées sociales. <span class="lv-pg">p. 45</span></p>
+          <p><strong>Les grandes avancées.</strong> Majorité à 18 ans (1974, Giscard d’Estaing). Loi Veil sur l’IVG (1975). Abolition de la peine de mort (1981, Robert Badinter). Mariage pour tous (2013, Christiane Taubira). <span class="lv-pg">p. 46</span></p>
+          <p><strong>Des Français venus d’ailleurs.</strong> Des personnalités nées à l’étranger ont fait rayonner la France : Marie Curie (deux prix Nobel), Joséphine Baker (résistante), Marc Chagall, Marguerite Yourcenar (première femme à l’Académie française), Romain Gary (deux prix Goncourt). <span class="lv-pg">p. 48</span></p>
+        </article>
+        <article class="lv-chap" id="lv-4b"><h3>Territoire et géographie</h3>
+          <p><strong>La France en chiffres.</strong> 68,6 millions d’habitants en 2025 et 675 000 km². La métropole a 8 voisins terrestres (Allemagne, Andorre, Belgique, Espagne, Italie, Luxembourg, Monaco, Suisse) et 5 500 km de côtes : Manche, mer du Nord, Atlantique, Méditerranée. <span class="lv-pg">p. 49</span></p>
+          <p><strong>Une puissance mondiale.</strong> Membre permanent du Conseil de sécurité de l’ONU avec droit de veto, ambassades dans plus de 150 pays, membre de l’OTAN, du G7, du G20 et de la Francophonie. 7e économie mondiale en 2024. <span class="lv-pg">p. 49</span></p>
+          <p><strong>Économie et mers.</strong> Secteurs forts : aéronautique, luxe, agroalimentaire, énergie, pharmacie, numérique, automobile. Grands ports : Le Havre, Marseille-Fos, Dunkerque, Nantes-Saint-Nazaire. Deuxième puissance maritime au monde, première puissance agricole de l’Union. <span class="lv-pg">p. 50</span></p>
+          <p><strong>Montagnes et fleuves.</strong> Le Mont-Blanc (environ 4 805 m, Alpes) est le plus haut sommet d’Europe occidentale. Pyrénées, Massif central, Jura, Vosges. La Loire est le plus long fleuve ; la Seine traverse Paris, la Garonne Toulouse et Bordeaux, le Rhône Lyon ; le Rhin longe l’Allemagne. <span class="lv-pg">p. 51</span></p>
+          <p><strong>Volcans, forêts, grottes.</strong> Le Piton de la Fournaise (La Réunion) est l’un des volcans les plus actifs au monde. Les forêts couvrent 32 % de la métropole ; la forêt amazonienne de Guyane est la plus grande. La grotte de Lascaux (Dordogne) abrite des peintures préhistoriques. <span class="lv-pg">p. 52</span></p>
+        </article>
+        <article class="lv-chap" id="lv-4c"><h3>Culture et patrimoine</h3>
+          <p><strong>Musées.</strong> Plus de 1 200 musées. Le Louvre, musée universel depuis 1793, expose La Joconde de Léonard de Vinci. Le musée d’Orsay, ancienne gare, réunit la plus grande collection impressionniste au monde. <span class="lv-pg">p. 54</span></p>
+          <p><strong>Artistes célèbres.</strong> George Sand, Baudelaire (Les Fleurs du mal), Cézanne, Rodin (Le Penseur), Monet (Les Nymphéas), Renoir, Debussy, Simone de Beauvoir, Albert Camus, Marguerite Duras, Édith Piaf (La Vie en rose). <span class="lv-pg">p. 55</span></p>
+          <p><strong>Monuments.</strong> La tour Eiffel, construite par Gustave Eiffel pour l’Exposition universelle de 1889. Le Mont-Saint-Michel en Normandie et le Palais des Papes d’Avignon sont inscrits au patrimoine mondial de l’UNESCO. <span class="lv-pg">p. 56</span></p>
+          <p><strong>La langue française.</strong> 4e langue la plus parlée au monde, avec plus de 300 millions de locuteurs. Langue officielle dans plus de 30 pays. L’Organisation internationale de la Francophonie réunit 93 États et gouvernements. <span class="lv-pg">p. 57</span></p>
+          <p><strong>Les fêtes.</strong> 14 juillet : défilé militaire sur les Champs-Élysées et fêtes populaires. 1er mai : fête du Travail, férié depuis 1947, avec le muguet. 21 juin : fête de la musique, depuis 1982. En septembre : Journées du patrimoine (créées en 1984). <span class="lv-pg">p. 57</span></p>
+          <p><strong>Sport et gastronomie.</strong> Tour de France depuis 1903. Coupes du monde de football gagnées en 1998 et 2018. Jeux olympiques et paralympiques de Paris en 2024. Le repas gastronomique français est inscrit au patrimoine immatériel de l’UNESCO. <span class="lv-pg">p. 58</span></p>
+        </article>
+        <h2 class="lv-part" id="lv-p5">Partie 5 · Vivre dans la société française</h2>
+        <article class="lv-chap" id="lv-5a"><h3>La vie quotidienne</h3>
+          <p><strong>Se loger.</strong> Un achat immobilier se signe chez le notaire ; construire demande un permis de construire en mairie. 40 % des habitants sont locataires : il faut payer loyer et charges, demander l’accord du propriétaire pour les gros travaux. Le propriétaire doit fournir un logement décent. Logement social (HLM) : demande en ligne. <span class="lv-pg">p. 62</span></p>
+          <p><strong>Sur la route.</strong> Il faut un permis, une carte grise, une assurance et un contrôle technique à jour. Un excès de plus de 50 km/h ou conduire avec plus de 0,8 g/l d’alcool sont des délits. Conduire sans permis : jusqu’à 1 an de prison et 15 000 €. <span class="lv-pg">p. 63</span></p>
+          <p><strong>Assurances et responsabilité civile.</strong> Chacun doit réparer les dommages causés aux autres, même sans le vouloir, y compris par ses enfants mineurs ou son animal. Assurances habitation, véhicule, scolaire. <span class="lv-pg">p. 64</span></p>
+          <p><strong>Vivre ensemble.</strong> Interdit de fumer dans les lieux publics fermés et, depuis le 1er juillet 2025, dans les parcs, sur les plages, aux arrêts de bus et aux abords des écoles. Vente d’alcool interdite aux mineurs. Déchets, crottes de chien, graffitis et bruit sont sanctionnés. <span class="lv-pg">p. 65</span></p>
+          <p><strong>Protéger l’environnement.</strong> Environ 500 kg de déchets par personne et par an. Le tri est obligatoire, y compris des biodéchets depuis 2024. Les objets encombrants vont à la déchèterie. Chauffage à 19 °C maximum, transports en commun, vélo et covoiturage. <span class="lv-pg">p. 66</span></p>
+          <p><strong>La santé.</strong> La Sécurité sociale est née en 1945. L’inscription à l’Assurance maladie est obligatoire ; la carte Vitale prouve les droits et la CPAM rembourse. Une mutuelle complète les remboursements. Les soignants respectent le secret médical. <span class="lv-pg">p. 68</span></p>
+          <p><strong>Les numéros d’urgence.</strong> Gratuits, 24h/24 : 15 SAMU, 17 police, 18 pompiers, 112 urgence européen, 115 hébergement d’urgence, 119 enfance en danger, 196 secours en mer, 3919 violences conjugales, 3018 harcèlement, 114 par SMS pour les personnes sourdes. <span class="lv-pg">p. 69</span></p>
+        </article>
+        <article class="lv-chap" id="lv-5b"><h3>Travailler en France</h3>
+          <p><strong>Les règles du travail.</strong> Le Code du travail fixe la durée légale : 35 heures par semaine. Les conventions collectives adaptent les règles par métier ; le règlement intérieur est obligatoire dès 50 salariés. <span class="lv-pg">p. 70</span></p>
+          <p><strong>Salaire et égalité.</strong> Tout salarié doit toucher au moins le SMIC. Chacun peut rejoindre un syndicat. Aucune discrimination n’est permise à l’embauche ; en cas de litige avec l’employeur, on saisit le conseil de prud’hommes. <span class="lv-pg">p. 70</span></p>
+          <p><strong>Le contrat de travail.</strong> Obligatoire : il fixe le salaire, la date de début, la durée du travail et le type de contrat. CDD pour un emploi temporaire, CDI pour un emploi permanent, ou intérim. <span class="lv-pg">p. 71</span></p>
+          <p><strong>Chercher un emploi.</strong> Il faut s’inscrire à France Travail, qui accompagne, forme et peut verser l’allocation d’aide au retour à l’emploi (ARE). Les moins de 25 ans sont suivis par les Missions locales. <span class="lv-pg">p. 71</span></p>
+          <p><strong>Créer son entreprise.</strong> Pas besoin d’être français. Il faut immatriculer l’entreprise et déclarer son siège. Les chambres de métiers et les CCI aident les créateurs. <span class="lv-pg">p. 71</span></p>
+          <p><strong>La fonction publique.</strong> Ouverte à tous sans discrimination, en général par concours. Il faut être français ou européen ; certains emplois de souveraineté (défense, affaires étrangères) sont réservés aux Français. <span class="lv-pg">p. 72</span></p>
+        </article>
+        <article class="lv-chap" id="lv-5c"><h3>La vie familiale</h3>
+          <p><strong>Le mariage.</strong> Seul le mariage civil en mairie est reconnu par la loi, à partir de 18 ans (16 ans avec l’accord du procureur et des parents). La polygamie est une infraction. Le mariage est ouvert aux couples de même sexe depuis le 17 mai 2013. <span class="lv-pg">p. 73</span></p>
+          <p><strong>Séparation et état civil.</strong> On peut divorcer devant un juge ou par consentement mutuel devant un notaire ; les deux parents gardent l’autorité parentale. Une naissance se déclare à la mairie dans les 5 jours. <span class="lv-pg">p. 73</span></p>
+          <p><strong>Les droits des parents.</strong> Une salariée ne peut pas être licenciée parce qu’elle est enceinte. Le congé paternité dure 28 jours depuis 2021. Congé parental d’éducation, et depuis 2026 un congé supplémentaire de naissance d’un ou deux mois. <span class="lv-pg">p. 73</span></p>
+          <p><strong>Les droits de l’enfant.</strong> La Convention internationale des droits de l’enfant (1989) : égalité, identité, santé, école, vie privée, protection contre la violence et l’exploitation, droit d’être entendu. <span class="lv-pg">p. 74</span></p>
+          <p><strong>L’autorité parentale.</strong> Protéger l’enfant, veiller à sa santé, son éducation, ses fréquentations et ses écrans, sans violence. Les châtiments corporels et l’excision sont interdits. <span class="lv-pg">p. 74</span></p>
+          <p><strong>L’école.</strong> Obligatoire de 3 à 16 ans ; on s’inscrit à la mairie. Maternelle dès 3 ans, élémentaire de 6 à 11 ans, collège (4 ans), lycée (3 ans). Seules les absences pour santé ou raisons familiales sont acceptées. <span class="lv-pg">p. 75</span></p>
+          <p><strong>Le numérique.</strong> Les parents surveillent l’usage des écrans. La loi du 7 juillet 2023 fixe la majorité numérique à 15 ans : avant cet âge, l’inscription sur un réseau social demande l’accord d’un parent. <span class="lv-pg">p. 76</span></p>
+        </article>
+        <p class="lv-cta"><a class="btn" href="parcours-naturalisation.html">▶ Apprendre ces chapitres en jouant</a></p>
+      </section>
       <section class="seo-content">
         <div class="seo-intro">
           <h2>Réviser le Livret du citoyen en fiches</h2>
@@ -171,13 +318,6 @@
       <div class="lv-fb" id="lq-fb" hidden></div>
       <div class="lv-act"><button class="btn" id="lq-next" onclick="lvNext()" hidden>Suivant →</button></div>
     </div>
-    <div id="pc-lesson" style="display:none"><div class="lv-src" id="pc-title"></div><div id="pc-pts"></div>
-      <div class="lv-btns"><button class="btn" onclick="pcStart()">▶ Passer aux exercices</button> <button class="btn btn-outline" onclick="buildLivret()">← Mon parcours</button></div></div>
-    <div id="pc-ex" style="display:none"><div class="qz-bar"><div class="qz-count" id="pc-n"></div></div>
-      <div class="lv-qcard"><div class="lv-q" id="pc-q"></div></div><div class="lv-opts" id="pc-opts"></div><div class="lv-fb" id="pc-fb" hidden></div>
-      <div class="lv-act"><button class="btn" id="pc-next" onclick="pcNext()" hidden>Suivant →</button></div></div>
-    <div id="pc-end" style="display:none"><div class="lv-resbox"><div class="lv-res" id="pc-res"></div><div class="lv-btns" id="pc-actions"></div></div>
-      <div id="pc-donate"></div></div>
     <div id="lv-results" style="display:none">
       <div class="lv-resbox"><div class="lv-res" id="lv-res"></div><ul class="lv-ko" id="lv-kolist"></ul>
         <div class="lv-btns"><button class="btn" onclick="lv.rev=true;buildLivret();lvStart()">↻ Revoir les cartes à revoir</button> <button class="btn btn-outline" onclick="lvAgain()">Recommencer</button> <button class="btn btn-outline" onclick="buildLivret()">Changer de partie</button></div></div>
@@ -198,7 +338,7 @@
         <p>Préparer la naturalisation et l'examen civique, gratuitement et sans inscription. Usage personnel uniquement.</p>
         <div class="sf-share"><span>Partager le site</span>
           <a class="sf-ico" href="https://wa.me/?text=Je%20pr%C3%A9pare%20ma%20naturalisation%20avec%20Cap%20Naturalisation%20%3A%20quiz%20et%20examen%20civique%20gratuits%2C%20sans%20inscription.%20https%3A%2F%2Fcap-naturalisation.fr%2F%3Futm_source%3Dwhatsapp%26utm_medium%3Dpartage" target="_blank" rel="noopener noreferrer" aria-label="Partager sur WhatsApp" title="Partager sur WhatsApp" onclick="trackEvent('whatsapp_share',{location:'footer'})"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M3.5 20.5l1.2-4.2A8.5 8.5 0 1 1 8 19.4z"/><path fill="currentColor" d="M9 8.5c.2-.4.5-.4.8-.4l.5.9c.1.3-.1.6-.4.9.4.9 1.3 1.8 2.3 2.3.3-.3.5-.5.8-.4l.9.5c0 .3 0 .6-.4.9-.7.6-1.6.3-2.7-.3-1.3-.7-2.3-1.8-2.9-3 0-.5.2-1 .5-1.3z"/></svg></a><a class="sf-ico" href="https://www.facebook.com/groups/1663580948311419/" target="_blank" rel="noopener noreferrer" aria-label="Groupe Facebook" title="Groupe Facebook" onclick="trackEvent('facebook_click',{location:'footer'})"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z"/></svg></a><a class="sf-ico" href="https://www.instagram.com/cap_naturalisation/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" onclick="trackEvent('instagram_click',{location:'footer'})"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg></a><button type="button" class="sf-ico" onclick="copyShareLink(this)" aria-label="Copier le lien du site" title="Copier le lien"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></svg></button></div></div>
-      <div><div class="sf-h">Apprendre</div><a href="livret-citoyen.html">Parcours découverte</a><a href="livret-citoyen.html">Livret du citoyen</a><a href="revision-naturalisation.html">Révision</a><a href="comment-utiliser.html">Comment utiliser le site</a></div>
+      <div><div class="sf-h">Apprendre</div><a href="parcours-naturalisation.html">Parcours de naturalisation</a><a href="livret-citoyen.html">Livret du citoyen</a><a href="revision-naturalisation.html">Révision</a><a href="comment-utiliser.html">Comment utiliser le site</a></div>
       <div><div class="sf-h">S'entraîner</div><a href="quiz-naturalisation.html">Quiz de naturalisation</a><a href="examen-civique.html">Examen civique CSP / CR</a><a href="entretien-naturalisation.html">Entretien</a><a href="mon-bilan.html">Mon bilan</a></div>
       <div><div class="sf-h">Le site</div><a href="mailto:devby.fou@gmail.com?subject=Contact%20Cap%20Naturalisation">Nous contacter</a><a href="#" onclick="showWhatsNew();return false;">Nouveautés du site</a><a href="mentions-legales.html">Mentions légales</a><a href="#" onclick="showConsentBanner();return false;">Gérer les cookies</a><a href="https://paypal.me/shankislaitk" target="_blank" rel="noopener noreferrer" onclick="trackEvent('donate_click',{location:'footer_link'})">Soutenir le projet</a></div>
     </div>
@@ -212,7 +352,6 @@
 <script src="interview.js"></script>
 <script src="prefecture.js"></script>
 <script src="civique.js"></script>
-<script src="parcours.js"></script>
 <script src="livret.js"></script>
 <script src="app.js"></script>
 <script src="social.js" defer></script>

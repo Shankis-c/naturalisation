@@ -201,7 +201,7 @@ function trackEvent(name,params){
     if(typeof gtag==='function')gtag('event',name,params||{});
   }catch(e){ /* GA indisponible (bloqueur de pub, etc.) : on ignore */ }
 }
-var PAGES={"home": "index.html", "aide": "comment-utiliser.html", "quiz": "quiz-naturalisation.html", "theme-quiz": "quiz-par-theme.html", "oral": "entrainement-oral.html", "revision": "revision-naturalisation.html", "interview": "entretien-naturalisation.html", "prefecture": "questions-par-prefecture.html", "favoris": "mes-favoris.html", "dashboard": "mon-bilan.html", "mon-entretien": "jour-j.html", "examen-civique": "examen-civique.html", "examen-csp": "examen-civique-csp.html", "examen-cr": "examen-civique-cr.html", "civique-quiz": "quiz-examen-civique.html", "livret": "livret-citoyen.html"};
+var PAGES={"home": "./", "aide": "comment-utiliser.html", "quiz": "quiz-naturalisation.html", "theme-quiz": "quiz-par-theme.html", "oral": "entrainement-oral.html", "revision": "revision-naturalisation.html", "interview": "entretien-naturalisation.html", "prefecture": "questions-par-prefecture.html", "favoris": "mes-favoris.html", "dashboard": "mon-bilan.html", "mon-entretien": "jour-j.html", "examen-civique": "examen-civique.html", "examen-csp": "examen-civique-csp.html", "examen-cr": "examen-civique-cr.html", "civique-quiz": "quiz-examen-civique.html", "livret": "livret-citoyen.html"};
 function currentView(){return document.body.getAttribute('data-view')||'home';}
 function initView(v){
   if(v==='prefecture')buildPrefLanding();
@@ -224,6 +224,8 @@ function initView(v){
   updateSidebar();
 }
 // Navigation : chaque rubrique est maintenant une page séparée.
+/* Fichiers ouverts en local (file://) : « ./ » afficherait le contenu du dossier, on redirige vers index.html. En ligne, rien ne change. */
+if(location.protocol==='file:'){PAGES.home='index.html';document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="./"]');if(a){e.preventDefault();window.location.href='index.html';}});}
 function go(v){
   if(!PAGES[v])v='home';
   if(v!==currentView()){if(!confirmLeave())return;window.location.href=PAGES[v];return;}
@@ -1751,8 +1753,8 @@ function copyShareLink(btn){
   document.addEventListener('DOMContentLoaded',function(){
     if(!document.getElementById('appSidebar')||document.getElementById('bottomNav'))return;
     var v=document.body.getAttribute('data-view')||'';
-    var it=[['home','index.html','Accueil','<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',['home','aide']],
-      ['livret','livret-citoyen.html','Parcours','<path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>',['livret','revision']],
+    var it=[['home','./','Accueil','<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',['home','aide']],
+      ['parcours','parcours-naturalisation.html','Parcours','<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>',['parcours','livret','revision']],
       ['quiz','quiz-naturalisation.html','Quiz','<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',['quiz','theme-quiz','oral']],
       ['examen-civique','examen-civique.html','Examen','<path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-7 10 7z"/>',['examen-civique','examen-cr','examen-csp','civique-quiz']],
       ['dashboard','mon-bilan.html','Bilan','<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',['dashboard','favoris','mon-entretien','interview','prefecture']]];
@@ -1764,12 +1766,12 @@ function copyShareLink(btn){
 
 /* ===== Message « Nouveautés » (affiché une fois aux visiteurs déjà venus) ===== */
 (function(){
-  var KEY='cap_whatsnew',VER='v2';
+  var KEY='cap_whatsnew',VER='v3';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
   function ic(p){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';}
   var ITEMS=[
+    ['<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>','Nouveau : le parcours en jeu de plateau','Apprenez tout le Livret du citoyen case par case (leçons, quiz, mises en situation, chronologies…), puis entraînez-vous à l\'examen civique et à l\'entretien.'],
     ['<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>','Un nouveau design','Menus en haut, pages plus claires, cadrans de progression. Deux boutons permettent de passer en thème sombre ou en contraste élevé.'],
-    ['<path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>','Parcours découverte : le Livret du citoyen','5 niveaux courts pour partir de zéro, d\'après le Livret du citoyen (mai 2026), avec la page du livret pour chaque point. Une fois les niveaux validés, place aux quiz de naturalisation.'],
     ['<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>','Un suivi plus clair','Cadran de score après chaque quiz, score moyen dans le bilan, progression du parcours sur l\'accueil.'],
     ['<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>','Pensé pour le téléphone','Barre de navigation en bas de l\'écran et possibilité d\'installer le site comme une application.'],
     ['<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3-5.5 6.5-5.5s6 2 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .6 3.3 2.4 3.5 5.2"/>','Suivez la page Instagram','Les nouveautés sont annoncées en premier sur @cap_naturalisation, avec des quiz en vidéos courtes. Vous pouvez aussi y poser vos questions, ou rejoindre le groupe Facebook.']
@@ -1781,7 +1783,7 @@ function copyShareLink(btn){
     var h='<div class="wn-back" id="wn-modal" role="dialog" aria-modal="true" aria-labelledby="wn-title"><div class="wn-card"><button type="button" class="wn-x" aria-label="Fermer" onclick="closeWhatsNew()">'+ic('<path d="M6 6l12 12M18 6L6 18"/>')+'</button>'+
       '<div class="wn-eyebrow">Nouveautés</div><h2 id="wn-title">Cap Naturalisation fait peau neuve</h2><p class="wn-sub">Voici ce qui change, en quelques lignes. Votre progression enregistrée est conservée.</p><ul class="wn-list">';
     ITEMS.forEach(function(x){h+='<li><span class="wn-ic">'+ic(x[0])+'</span><div><strong>'+x[1]+'</strong><p>'+x[2]+'</p></div></li>';});
-    h+='</ul><div class="wn-btns"><a class="btn" href="livret-citoyen.html" onclick="closeWhatsNew(true);trackEvent(\'whatsnew_click\',{target:\'parcours\'})">Découvrir le parcours</a><button type="button" class="btn btn-outline" id="wn-ok" onclick="closeWhatsNew()">Continuer sur le site</button></div></div></div>';
+    h+='</ul><div class="wn-btns"><a class="btn" href="parcours-naturalisation.html" onclick="closeWhatsNew(true);trackEvent(\'whatsnew_click\',{target:\'parcours\'})">Découvrir le parcours</a><button type="button" class="btn btn-outline" id="wn-ok" onclick="closeWhatsNew()">Continuer sur le site</button></div></div></div>';
     document.body.insertAdjacentHTML('beforeend',h);
     document.body.classList.add('wn-open');
     var ok=document.getElementById('wn-ok');if(ok)ok.focus();
@@ -1808,5 +1810,38 @@ function copyShareLink(btn){
     var returning=false;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k===SK||k.indexOf('cap_')===0){returning=true;break;}}}catch(e){}
     if(!returning){ls(KEY,VER);return;}   /* première visite : rien à annoncer */
     setTimeout(function(){if(!document.getElementById('wn-modal')&&!document.body.classList.contains('quiz-focus'))showWhatsNew();},900);
+  });
+})();
+
+/* ===== « Et maintenant ? » : l'étape suivante logique, en bas de chaque page ===== */
+(function(){
+  var GP={nat:'nat',csp:'excsp',cr:'excr',entretien:'entretien'};
+  function goal(){try{return localStorage.getItem('cap_goal')?JSON.parse(localStorage.getItem('cap_goal')):null;}catch(e){return null;}}
+  function parcours(def){var g=goal();return 'parcours-naturalisation.html#'+(GP[g]||def||'nat');}
+  var P=function(def,t,s){return [parcours(def),t||'Continuer mon parcours',s||'Case par case, sans vous perdre'];};
+  var N={
+    'quiz':[P('nat'),['revision-naturalisation.html','Revoir mes erreurs','Fiches de révision des questions ratées']],
+    'theme-quiz':[P('nat'),['quiz-naturalisation.html','Faire un quiz complet','40 questions mélangées']],
+    'revision':[['quiz-naturalisation.html','Refaire un quiz','Vérifier que c\'est acquis'],P('nat')],
+    'livret':[P('livret','Apprendre le Livret en jouant','Leçons, quiz et mises en situation'),['quiz-naturalisation.html','Tester mes connaissances','Quiz de 40 questions']],
+    'examen-civique':[['quiz-examen-civique.html','Faire une simulation','40 questions chronométrées'],P('exnat','Suivre le parcours examen civique','Thème par thème, puis examens blancs')],
+    'examen-csp':[['quiz-examen-civique.html','Faire une simulation','40 questions chronométrées'],['parcours-naturalisation.html#excsp','Parcours examen civique CSP','Thème par thème, puis examens blancs']],
+    'examen-cr':[['quiz-examen-civique.html','Faire une simulation','40 questions chronométrées'],['parcours-naturalisation.html#excr','Parcours examen civique CR','Thème par thème, puis examens blancs']],
+    'civique-quiz':[P('exnat','Faire un examen blanc complet','Format officiel : 40 questions en 45 minutes'),['examen-civique.html','Comprendre l\'examen','Format, thèmes, seuil de réussite']],
+    'interview':[['entrainement-oral.html','M\'entraîner à l\'oral','Répondre à voix haute'],['questions-par-prefecture.html','Questions par préfecture','Ce qui a été demandé ailleurs']],
+    'oral':[['questions-par-prefecture.html','Questions par préfecture','Ce qui a été demandé ailleurs'],['parcours-naturalisation.html#entretien','Faire un entretien blanc','Parcours Entretien']],
+    'prefecture':[['entrainement-oral.html','M\'entraîner à l\'oral','Répondre à voix haute'],['jour-j.html','Préparer mon jour J','Compte à rebours et conseils']],
+    'mon-entretien':[['parcours-naturalisation.html#entretien','Faire un entretien blanc','Parcours Entretien'],['questions-par-prefecture.html','Questions par préfecture','Ce qui a été demandé ailleurs']],
+    'dashboard':[P('nat'),['revision-naturalisation.html','Revoir mes erreurs','Fiches de révision']],
+    'favoris':[['revision-naturalisation.html','Réviser','Fiches de révision'],P('nat')],
+    'aide':[P('nat','Commencer mon parcours','Le plus simple pour démarrer'),['quiz-naturalisation.html','Faire un quiz','40 questions']]
+  };
+  document.addEventListener('DOMContentLoaded',function(){
+    var v=document.body.getAttribute('data-view')||'',main=document.querySelector('main.main');
+    if(/test-nationalite/.test(location.pathname))v='quiz';
+    var L=N[v];if(!L||!main||document.getElementById('next-steps'))return;
+    var h='<section class="next-steps" id="next-steps" aria-labelledby="ns-t"><h2 id="ns-t">Et maintenant ?</h2><div class="ns-grid">';
+    L.forEach(function(x,i){h+='<a class="ns-card'+(i===0?' main':'')+'" href="'+x[0]+'" onclick="trackEvent(\'next_step_click\',{from:\''+v+'\',to:\''+x[0]+'\'})"><strong>'+x[1]+' →</strong><span>'+x[2]+'</span></a>';});
+    main.insertAdjacentHTML('beforeend',h+'</div></section>');
   });
 })();

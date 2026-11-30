@@ -27,13 +27,13 @@ var LV=[
 ["2c",23,"Quels sont les symboles de l'Union européenne ?","12 étoiles sur le drapeau ; hymne : l'Ode à la joie (Beethoven) ; devise : « Unie dans la diversité » ; Journée de l'Europe le 9 mai."],
 ["2c",23,"Depuis quand l'euro circule-t-il ?","Depuis le 1er janvier 2002 (pièces et billets)."],
 ["3a",25,"Quels textes garantissent les droits fondamentaux ?","Constitution de 1958, DDHC de 1789, préambule de 1946, Charte de l'environnement de 2004, textes internationaux (ex. Convention européenne des droits de l'homme)."],
-["3a",27,"Qu'est-ce que l'espace Schengen ?","Une zone de libre circulation sans contrôle aux frontières intérieures : 23 États de l'UE + Norvège, Islande, Suisse, Liechtenstein."],
+["3a",27,"Qu'est-ce que l'espace Schengen ?","Une zone de libre circulation sans contrôle aux frontières intérieures : 25 États de l'UE + Norvège, Islande, Suisse, Liechtenstein (29 pays)."],
 ["3a",29,"Depuis quand l'IVG est-elle garantie par la Constitution ?","Depuis le 8 mars 2024."],
 ["3a",29,"Quels droits en garde à vue ?","Connaître les motifs de l'arrestation, garder le silence, être assisté d'un avocat, prévenir un proche."],
 ["3a",31,"Quelle loi reconnaît la liberté d'association ?","La loi du 1er juillet 1901."],
 ["3b",32,"Quelles sont les trois catégories d'infractions ?","Contraventions (tribunal de police), délits (tribunal correctionnel, jusqu'à 10 ans de prison), crimes (cour d'assises ou cour criminelle, jusqu'à la perpétuité)."],
 ["3b",34,"Le vote est-il obligatoire en France ?","Non, mais c'est un devoir civique important."],
-["3b",35,"Le service militaire est-il obligatoire ?","Non, plus depuis 1997. Journée défense et citoyenneté (JDC) ; recensement en mairie dès 16 ans. Un service militaire volontaire existe depuis le 1er janvier 2026."],
+["3b",35,"Le service militaire est-il obligatoire ?","Non, plus depuis 1997. Journée défense et citoyenneté (JDC) ; recensement en mairie dès 16 ans. Un service militaire volontaire (8 mois) aide les 18-25 ans éloignés de l'emploi ; depuis septembre 2026, un service national volontaire de 10 mois est aussi proposé aux 18-25 ans."],
 ["3b",36,"Jusqu'à quel âge la scolarité est-elle obligatoire ?","De 3 à 16 ans."],
 ["4a",38,"Dans l'ordre, quels sont les régimes depuis la Révolution ?","Révolution (1789), Ire République (1792), Premier Empire (1804), Restauration (1814), Monarchie de Juillet (1830), IIe République (1848), Second Empire (1852), IIIe République (1870), Vichy (1940), GPRF (1944), IVe République (1946), Ve République (1958)."],
 ["4a",39,"Qui est Jeanne d'Arc ?","Jeune paysanne (1412-1431) qui a mené des troupes pendant la guerre de Cent Ans ; héroïne nationale."],
@@ -47,7 +47,7 @@ var LV=[
 ["4a",46,"Qui a fait voter l'abolition de la peine de mort ?","Robert Badinter, ministre de la Justice, en 1981 (président : François Mitterrand)."],
 ["4b",49,"Combien d'habitants et quelle superficie ?","68,6 millions d'habitants (2025) ; 675 000 km² avec l'outre-mer."],
 ["4b",49,"Avec quels pays la métropole a-t-elle une frontière terrestre ?","Allemagne, Andorre, Belgique, Espagne, Italie, Luxembourg, Monaco, Suisse (8 pays)."],
-["4b",51,"Quelle est la plus haute montagne de France ? Le plus long fleuve ?","Le Mont-Blanc (4 810 m). La Loire est le plus long fleuve français."],
+["4b",51,"Quelle est la plus haute montagne de France ? Le plus long fleuve ?","Le Mont-Blanc (environ 4 805 m). La Loire est le plus long fleuve français."],
 ["4c",54,"Quel tableau est exposé au Louvre ?","La Joconde, de Léonard de Vinci."],
 ["4c",56,"Qui a conçu la tour Eiffel ? Quand ?","Gustave Eiffel, pour l'Exposition universelle de 1889."],
 ["4c",58,"Quand est la fête de la musique ?","Le 21 juin, lancée en 1982."],
@@ -61,7 +61,7 @@ var LV=[
 ["5b",71,"Quels sont les contrats de travail courants ?","CDD (temporaire), CDI (permanent), intérim."],
 ["5c",73,"Quel mariage est reconnu par la loi ? À partir de quel âge ?","Seul le mariage civil en mairie. À partir de 18 ans (16 ans avec autorisation du procureur et accord des parents). La polygamie est interdite."],
 ["5c",75,"De quel âge à quel âge l'école est-elle obligatoire ?","De 3 à 16 ans."],
-["5c",76,"Qu'est-ce que la majorité numérique ?","Fixée à 15 ans (loi du 7 juillet 2023) : avant, on ne s'inscrit plus seul sur les réseaux sociaux."],
+["5c",76,"Qu'est-ce que la majorité numérique ?","Fixée à 15 ans par la loi du 7 juillet 2023 : avant cet âge, l'inscription sur un réseau social demande l'accord d'un parent."],
 ["an",81,"Où trouver le référentiel de l'examen civique ?","Annexe I de l'arrêté du 10 octobre 2025 relatif au programme, aux épreuves et à l'organisation de l'examen civique (Légifrance)."]
 ];
 var lv={part:0,rev:false,pool:[],i:0,ok:0,ko:[],flipped:false};

@@ -192,13 +192,13 @@ const QUESTIONS = [
 
   {
     theme:    "🏛️ Histoire",
-    question: "Qui était Louis XIV et pourquoi est-il célèbre ?",
-    reponse:  "Louis XIV (1638-1715), dit le Roi-Soleil, est célèbre pour son règne de 72 ans, le plus long de l'histoire de France. Symbole de la monarchie absolue, il fit construire le château de Versailles et centralisa tout le pouvoir entre ses mains.",
+    question: "Qui était Louis XVI ?",
+    reponse:  "Louis XVI (1754-1793) est le dernier roi de l'Ancien Régime. Roi au moment de la Révolution de 1789, il est renversé le 10 août 1792 ; la République est proclamée en septembre 1792 et il est guillotiné le 21 janvier 1793.",
     choix: [
-      "Roi-Soleil, règne le plus long de l'histoire de France",
-      "Roi guillotiné pendant la Révolution française",
-      "Premier roi à unifier la France",
-      "Fondateur de la Ve République",
+      "Dernier roi de l'Ancien Régime, guillotiné en 1793",
+      "Le Roi-Soleil, constructeur de Versailles",
+      "Roi qui signa l'Édit de Nantes",
+      "Premier empereur des Français",
     ],
     correct: 0,
   },
@@ -206,7 +206,7 @@ const QUESTIONS = [
   {
     theme:    "🏛️ Histoire",
     question: "Qui était Jean Moulin ?",
-    reponse:  "Jean Moulin est le symbole de la Résistance française pendant la Seconde Guerre mondiale. Envoyé par de Gaulle pour unifier les mouvements de résistance, il fut arrêté par la Gestapo, torturé et mourut en déportation en 1943.",
+    reponse:  "Jean Moulin est le symbole de la Résistance française pendant la Seconde Guerre mondiale. Envoyé par de Gaulle pour unifier les mouvements de résistance, il fut arrêté par la Gestapo, torturé et mourut en 1943 lors de son transfert vers l'Allemagne.",
     choix: [
       "Héros de la Résistance, unifié les mouvements contre l'occupation",
       "Général de la Première Guerre mondiale",
@@ -218,7 +218,7 @@ const QUESTIONS = [
 
   {
     theme:    "🏛️ Histoire",
-    question: "En quelle année l'esclavage a-t-il été aboli en France ?",
+    question: "En quelle année l'esclavage a-t-il été aboli définitivement en France ?",
     reponse:  "L'esclavage a été définitivement aboli en France le 27 avril 1848, sous la IIe République, grâce notamment à l'action de Victor Schoelcher, alors sous-secrétaire d'État à la Marine.",
     choix: [
       "1848",
@@ -297,7 +297,7 @@ const QUESTIONS = [
   {
     theme:    "🏛️ Histoire",
     question: "Qu'est-ce que la loi Veil de 1975 ?",
-    reponse:  "La loi Veil, votée le 17 janvier 1975, dépénalise l'interruption volontaire de grossesse (IVG) en France. Préparée par la ministre de la Santé Simone Veil, elle garantit aux femmes le droit de disposer librement de leur corps.",
+    reponse:  "La loi Veil, promulguée le 17 janvier 1975, dépénalise l'interruption volontaire de grossesse (IVG) en France. Préparée par la ministre de la Santé Simone Veil, elle garantit aux femmes le droit de disposer librement de leur corps.",
     choix: [
       "Loi dépénalisant l'IVG, défendue par Simone Veil en 1975",
       "Loi accordant le droit de vote aux femmes",
@@ -941,7 +941,7 @@ const QUESTIONS = [
   {
     theme:    "⚖️ Institutions",
     question: "Qu'est-ce que la démocratie selon la Constitution française ?",
-    reponse:  "Selon l'article 2 de la Constitution, la France est une « République indivisible, laïque, démocratique et sociale ». La démocratie y est définie comme le gouvernement du peuple, par le peuple et pour le peuple : le peuple est souverain.",
+    reponse:  "Selon l'article 1er de la Constitution, la France est une « République indivisible, laïque, démocratique et sociale ». L'article 2 définit la démocratie comme le gouvernement du peuple, par le peuple et pour le peuple : le peuple est souverain.",
     choix: [
       "Gouvernement du peuple, par le peuple et pour le peuple",
       "Gouvernement des experts désignés par le Président",
@@ -1047,7 +1047,7 @@ const QUESTIONS = [
     question: "Qu'est-ce que la Question prioritaire de constitutionnalité (QPC) ?",
     reponse:  "La QPC, introduite en 2010, permet à tout justiciable de contester la constitutionnalité d'une loi lors d'un procès. Si le Conseil constitutionnel juge la loi contraire aux droits fondamentaux, il peut l'abroger. C'est une avancée majeure pour les droits des citoyens.",
     choix: [
-      "Droit pour tout citoyen de contester la constitutionnalité d'une loi",
+      "Droit pour toute personne partie à un procès de contester la constitutionnalité d'une loi",
       "Procédure permettant au Parlement d'annuler une décision présidentielle",
       "Question posée par référendum sur un sujet constitutionnel",
       "Droit de pétition adressé au Conseil d'État",
@@ -1182,7 +1182,7 @@ const QUESTIONS = [
   {
     theme:    "🎨 Culture & Symboles",
     question: "Qu'est-ce que la Francophonie ?",
-    reponse:  "Ensemble des peuples et États partageant le français. L'OIF (Organisation Internationale de la Francophonie) compte 88 membres. Le français est parlé par environ 300 millions de personnes.",
+    reponse:  "Ensemble des peuples et États partageant le français. L'OIF (Organisation internationale de la Francophonie) réunit 93 États et gouvernements. Le français est parlé par plus de 300 millions de personnes.",
     choix: [
       "États et peuples partageant le français",
       "Uniquement les anciennes colonies françaises",
@@ -1286,9 +1286,9 @@ const QUESTIONS = [
   {
     theme:    "🎨 Culture & Symboles",
     question: "Quel est le point culminant de France et quelle est son altitude ?",
-    reponse:  "Le point culminant de France est le Mont-Blanc, avec une altitude de 4 808 mètres. Situé à la frontière entre la France et l'Italie, il est aussi le plus haut sommet d'Europe occidentale.",
+    reponse:  "Le point culminant de France est le Mont-Blanc, avec une altitude d'environ 4 805 mètres (mesure de 2023). Situé à la frontière entre la France et l'Italie, il est aussi le plus haut sommet d'Europe occidentale.",
     choix: [
-      "Le Mont-Blanc, 4 808 m, à la frontière franco-italienne",
+      "Le Mont-Blanc, environ 4 805 m, entre la France et l'Italie",
       "Le Puy de Dôme, 1 465 m, en Auvergne",
       "Le mont Ventoux, 1 910 m, en Provence",
       "Le pic du Midi, 2 877 m, dans les Pyrénées",
@@ -1481,7 +1481,7 @@ const QUESTIONS = [
   {
     theme:    "🎨 Culture & Symboles",
     question: "Qui était Zinedine Zidane ?",
-    reponse:  "Zinedine Zidane, né en 1972 à Marseille de parents algériens, est considéré comme l'un des meilleurs footballeurs de l'histoire. Champion du monde 1998 et champion d'Europe 2000 avec la France, il a été trois fois Ballon d'Or et est devenu un symbole de l'intégration et du talent français.",
+    reponse:  "Zinedine Zidane, né en 1972 à Marseille de parents algériens, est considéré comme l'un des meilleurs footballeurs de l'histoire. Champion du monde 1998 et champion d'Europe 2000 avec la France, il a remporté le Ballon d'Or en 1998 et est devenu un symbole de l'intégration et du talent français.",
     choix: [
       "Champion du monde 1998, l'un des meilleurs footballeurs de l'histoire",
       "Champion de tennis français multiple vainqueur à Roland-Garros",
@@ -1553,7 +1553,7 @@ const QUESTIONS = [
   {
     theme:    "🤝 Droits & Citoyenneté",
     question: "Que signifie le principe d'égalité devant la loi ?",
-    reponse:  "L'article 1er de la Constitution garantit que tous sont égaux devant la loi, sans distinction d'origine, race, religion ou sexe. Cela implique l'égal accès aux droits et l'interdiction des discriminations.",
+    reponse:  "L'article 1er de la Constitution garantit que tous sont égaux devant la loi, sans distinction d'origine, de race ou de religion ; l'égalité entre les femmes et les hommes est garantie par le préambule de 1946. Cela implique l'égal accès aux droits et l'interdiction des discriminations.",
     choix: [
       "Tous égaux devant la loi, sans discrimination",
       "Égalité uniquement des revenus",
@@ -1748,7 +1748,7 @@ const QUESTIONS = [
   {
     theme:    "🤝 Droits & Citoyenneté",
     question: "Qu'est-ce que le droit de manifester en France ?",
-    reponse:  "Le droit de manifester est une liberté fondamentale garantie par la Constitution. Il permet aux citoyens d'exprimer collectivement leurs opinions dans l'espace public. Les manifestations doivent être déclarées en préfecture et rester pacifiques.",
+    reponse:  "Le droit de manifester est une liberté fondamentale garantie par la Constitution. Il permet aux citoyens d'exprimer collectivement leurs opinions dans l'espace public. Les manifestations doivent être déclarées à l'avance (en mairie ou en préfecture) et rester pacifiques.",
     choix: [
       "Liberté fondamentale de s'exprimer collectivement en public",
       "Droit réservé aux syndicats reconnus par l'État",
@@ -1873,7 +1873,7 @@ const QUESTIONS = [
   {
     theme:    "🌍 Géographie & Europe",
     question: "Quelle est la capitale de la France ?",
-    reponse:  "Paris, capitale depuis le Moyen Âge, est le siège des institutions (Élysée, Assemblée nationale, Sénat), premier centre économique et culturel, et ville la plus visitée au monde.",
+    reponse:  "Paris, capitale depuis le Moyen Âge, est le siège des institutions (Élysée, Assemblée nationale, Sénat), premier centre économique et culturel, et l'une des villes les plus visitées au monde.",
     choix: [
       "Paris",
       "Lyon",
@@ -1885,7 +1885,7 @@ const QUESTIONS = [
 
   {
     theme:    "🌍 Géographie & Europe",
-    question: "En quelle année la France a-t-elle adopté l'euro ?",
+    question: "En quelle année les pièces et billets en euros ont-ils été mis en circulation en France ?",
     reponse:  "L'euro circula sous forme scripturale dès le 1er janvier 1999. Les pièces et billets furent introduits le 1er janvier 2002, remplaçant le franc français.",
     choix: [
       "2002",
@@ -1899,7 +1899,7 @@ const QUESTIONS = [
   {
     theme:    "🌍 Géographie & Europe",
     question: "Combien de pays composent l'Union européenne ?",
-    reponse:  "27 États membres depuis le Brexit (sortie du Royaume-Uni, 1er janvier 2021). La France est l'un des 6 membres fondateurs avec l'Allemagne, l'Italie, la Belgique, les Pays-Bas et le Luxembourg.",
+    reponse:  "27 États membres depuis le Brexit (sortie du Royaume-Uni le 31 janvier 2020). La France est l'un des 6 membres fondateurs avec l'Allemagne, l'Italie, la Belgique, les Pays-Bas et le Luxembourg.",
     choix: [
       "27 pays",
       "28 pays",
@@ -1911,20 +1911,20 @@ const QUESTIONS = [
 
   {
     theme:    "🌍 Géographie & Europe",
-    question: "Quelle est la devise de l'Union européenne ?",
-    reponse:  "« Unie dans la diversité », adoptée en 2000, traduit la volonté des Européens de coopérer tout en préservant leurs cultures et langues nationales.",
+    question: "Où siège la Banque centrale européenne (BCE) ?",
+    reponse:  "La Banque centrale européenne siège à Francfort-sur-le-Main, en Allemagne. Elle conduit la politique monétaire des pays de la zone euro et veille à la stabilité des prix.",
     choix: [
-      "Unie dans la diversité",
-      "Liberté, Égalité, Fraternité",
-      "Paix, Prospérité, Démocratie",
-      "Europa, Avenir, Solidarité",
+      "À Francfort, en Allemagne",
+      "À Bruxelles, en Belgique",
+      "À Strasbourg, en France",
+      "À Luxembourg",
     ],
     correct: 0,
   },
 
   {
     theme:    "🌍 Géographie & Europe",
-    question: "Quel traité a fondé l'UE sous sa forme actuelle ?",
+    question: "Quel traité a créé l'Union européenne ?",
     reponse:  "Le Traité de Maastricht (1992) créa la citoyenneté européenne, établit les bases de l'Union économique et monétaire (euro) et renforça la coopération politique entre États membres.",
     choix: [
       "Traité de Maastricht (1992)",
@@ -2146,7 +2146,7 @@ const QUESTIONS = [
   {
     theme:    "🌍 Géographie & Europe",
     question: "Qu'est-ce que la zone euro ?",
-    reponse:  "La zone euro regroupe les pays membres de l'Union européenne ayant adopté l'euro comme monnaie unique. En 2024, elle compte 20 États membres. La politique monétaire de la zone euro est gérée par la Banque centrale européenne (BCE), dont le siège est à Francfort.",
+    reponse:  "La zone euro regroupe les pays membres de l'Union européenne ayant adopté l'euro comme monnaie unique. Depuis l'arrivée de la Bulgarie le 1er janvier 2026, elle compte 21 États membres. La politique monétaire de la zone euro est gérée par la Banque centrale européenne (BCE), dont le siège est à Francfort.",
     choix: [
       "Pays de l'UE ayant adopté l'euro, politique monétaire gérée par la BCE",
       "L'ensemble des 27 pays membres de l'Union européenne",
@@ -2205,7 +2205,7 @@ const QUESTIONS = [
   {
     theme:    "🏡 Société & Quotidien",
     question: "Qu'est-ce que la Sécurité sociale ?",
-    reponse:  "Créée en 1945, elle garantit à tous les résidents l'accès aux soins, aux prestations familiales, aux retraites et aux indemnités chômage, financée par les cotisations patronales et salariales.",
+    reponse:  "Créée en 1945, elle garantit à tous les résidents l'accès aux soins, aux prestations familiales, aux retraites et à la couverture des accidents du travail, financée par les cotisations patronales et salariales.",
     choix: [
       "Protection sociale universelle depuis 1945",
       "Assurance privée obligatoire",
@@ -2373,13 +2373,13 @@ const QUESTIONS = [
 
   {
     theme:    "🏡 Société & Quotidien",
-    question: "Qu'est-ce que le PACS ?",
-    reponse:  "Le Pacte civil de solidarité (PACS), créé en 1999, est un contrat d'union entre deux personnes majeures, de même sexe ou de sexe différent. Il offre des droits proches du mariage (fiscalité, protection sociale) et se dissout plus facilement.",
+    question: "Depuis quand le mariage est-il ouvert aux couples de même sexe en France ?",
+    reponse:  "La loi du 17 mai 2013, dite « mariage pour tous », a ouvert le mariage civil et l'adoption aux couples de personnes de même sexe.",
     choix: [
-      "Contrat d'union civile entre deux personnes majeures, depuis 1999",
-      "Un diplôme professionnel d'État",
-      "Une aide au logement pour couples",
-      "Un contrat de travail à durée déterminée",
+      "Depuis 2013",
+      "Depuis 1999, avec le PACS",
+      "Depuis 2005",
+      "Depuis 1981",
     ],
     correct: 0,
   },
@@ -2400,9 +2400,9 @@ const QUESTIONS = [
   {
     theme:    "🏡 Société & Quotidien",
     question: "Qu'est-ce que la Journée défense et citoyenneté (JDC) ?",
-    reponse:  "La Journée défense et citoyenneté (JDC), anciennement journée d'appel de préparation à la défense, est obligatoire pour tous les Français (garçons et filles) à 16 ans. Elle sensibilise aux enjeux de défense nationale et de citoyenneté.",
+    reponse:  "La Journée défense et citoyenneté (JDC), anciennement journée d'appel de préparation à la défense, est obligatoire pour tous les Français (garçons et filles) : on se fait recenser à 16 ans, puis on y participe avant 25 ans. Elle sensibilise aux enjeux de défense nationale et de citoyenneté.",
     choix: [
-      "Journée obligatoire à 16 ans sur la défense et la citoyenneté",
+      "Journée obligatoire pour les jeunes, entre 16 et 25 ans, sur la défense et la citoyenneté",
       "Un service militaire de 10 jours",
       "Une cérémonie facultative pour les majeurs",
       "Un diplôme civique remplaçant le baccalauréat",
@@ -2491,7 +2491,7 @@ const QUESTIONS = [
   {
     theme:    "🏡 Société & Quotidien",
     question: "Qu'est-ce que Pôle emploi (France Travail) ?",
-    reponse:  "France Travail (anciennement Pôle emploi) est l'organisme public français chargé d'accompagner les demandeurs d'emploi dans leur recherche et de leur verser les allocations chômage (ARE). Il résulte de la fusion de l'ANPE et des Assedic en 2008.",
+    reponse:  "France Travail (anciennement Pôle emploi) est l'organisme public français chargé d'accompagner les demandeurs d'emploi dans leur recherche et de leur verser les allocations chômage (ARE). Pôle emploi, né en 2008 de la fusion de l'ANPE et des Assedic, est devenu France Travail le 1er janvier 2024.",
     choix: [
       "Organisme public d'accompagnement des chômeurs et versement des allocations",
       "Agence privée de recrutement financée par les entreprises",
