@@ -495,12 +495,13 @@ function finish() {
   var ok = G.ok, pass = ok >= 32;
   S.exams.push({ m: m.men, s: ok, d: new Date().toLocaleDateString("fr-FR") }); S.exams = S.exams.slice(-30);
   track("examen_blanc_fin", { res: (pass ? "reussi" : "rate"), s: ok });
+  if (pass && window.capAvis) window.capAvis("examen");
   if (first || pass) S.done[c.id] = pass ? (ok >= 36 ? 3 : 2) : (S.done[c.id] || 1);
   gain = first ? 60 : 20; if (pass && m.cases.every(function (x) { return S.done[x.id] >= 2; })) S.stamp[m.id] = S.stamp[m.id] || new Date().toLocaleDateString("fr-FR");
   h = '<div class="end">' + cap(pass ? "happy" : "think", 120) + '<h2>' + ok + ' / 40</h2><p>' + (pass ? "Examen réussi ! Il fallait 32 bonnes réponses." : "Pas encore : il faut 32 bonnes réponses sur 40. Continue les thèmes où tu perds des points.") + '</p><div class="bars">' + [1, 2, 3, 4, 5].map(function (t) { var b = by[t] || [0, 0]; return '<div class="brow"><span>' + esc(THEMES[t]) + '</span><span class="bar"><i style="width:' + (b[1] ? b[0] / b[1] * 100 : 0) + '%"></i></span><b>' + b[0] + '/' + b[1] + '</b></div>'; }).join("") + '</div>' + rev + '<div class="act"><button type="button" class="ca-btn" data-a="board" data-focus>Retour au plateau</button><button type="button" class="ca-btn alt" data-a="again">Nouvel examen</button></div></div>';
  } else if (k === "defi") {
   var pass2 = G.q && G.ok / G.q >= .8;
-  if (pass2) { if (!S.stamp[m.id]) track("module_valide", { m: m.id }); S.done[c.id] = G.err === 0 ? 3 : G.err === 1 ? 2 : 1; S.stamp[m.id] = S.stamp[m.id] || new Date().toLocaleDateString("fr-FR"); gain = first ? 40 : 10; }
+  if (pass2) { if (!S.stamp[m.id]) { track("module_valide", { m: m.id }); if (window.capAvis) window.capAvis("module"); } S.done[c.id] = G.err === 0 ? 3 : G.err === 1 ? 2 : 1; S.stamp[m.id] = S.stamp[m.id] || new Date().toLocaleDateString("fr-FR"); gain = first ? 40 : 10; }
   h = '<div class="end">' + cap(pass2 ? "happy" : "think", 120) + '<h2>' + (pass2 ? "Module validé !" : "Presque…") + '</h2><p>' + G.ok + ' bonne' + (G.ok > 1 ? "s" : "") + ' réponse' + (G.ok > 1 ? "s" : "") + ' sur ' + G.q + '. ' + (pass2 ? "Comme à l’examen, il fallait 80 %. Tu gagnes le tampon du module." : "Il faut 80 % de bonnes réponses, comme à l’examen. Revois les cases du module et retente.") + '</p>' + (pass2 ? '<span class="bigstamp">' + IC.ok + '</span>' : "") + rev + nextBtns(pass2) + '</div>';
  } else {
   var graded = G.q > 0, st2 = graded ? (G.err === 0 ? 3 : G.err <= 2 ? 2 : 1) : (G.oral.length ? (G.oral.filter(Boolean).length === G.oral.length ? 3 : 2) : 0);

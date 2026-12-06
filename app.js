@@ -197,11 +197,14 @@ function initHomeTicker(){
   later(show,1200);
 }
 // Événements relayés à GoatCounter (mesure sans cookie) : seulement les étapes clés
-var GC_EVENTS={quiz_start:'quiz_type',quiz_complete:'quiz_type',parcours_start:'p',module_valide:'m',examen_blanc_fin:'res',oral_practice_start:'',pwa_installed:'',donate_click:'',instagram_click:'',whatsapp_share:''};
+var GC_EVENTS={quiz_start:'quiz_type',quiz_complete:'quiz_type',parcours_start:'p',module_valide:'m',avis_show:'ctx',avis_click:'ctx',avis_later:'ctx',examen_blanc_fin:'res',oral_practice_start:'',pwa_installed:'',donate_click:'',instagram_click:'',whatsapp_share:''};
 function trackEvent(name,params){
   try{
     if(typeof gtag==='function')gtag('event',name,params||{});
   }catch(e){ /* GA indisponible (bloqueur de pub, etc.) : on ignore */ }
+  try{
+    if(name==='quiz_complete'&&params&&params.percent>=80&&params.total>=10&&window.capAvis)window.capAvis('quiz');
+  }catch(e){}
   try{
     if(GC_EVENTS.hasOwnProperty(name)&&window.capEvent){
       var k=GC_EVENTS[name],v=k&&params?params[k]:'';
