@@ -2,6 +2,32 @@
    - bande défilante permanente en haut du contenu de chaque page
    - message « Suivez-nous sur Instagram » (affiché une fois, rappel après 21 jours)
    Fichier autonome : styles injectés, aucune dépendance. */
+/* Mesure d'audience sans cookie (GoatCounter), exemptée de consentement :
+   pages vues + quelques événements anonymes (quiz, parcours). Aucun cookie, aucune donnée personnelle.
+   Pour ne plus être compté : bouton dans les mentions légales (localStorage « skipgc »). */
+(function () {
+  'use strict';
+  var GC_CODE = 'capnaturalisation';   // nom du compte GoatCounter (ex. « capnaturalisation »)
+  var queue = [];
+  function off() {
+    try { if (localStorage.getItem('skipgc') === 't') return true; } catch (e) {}
+    return !GC_CODE || GC_CODE.indexOf('A_REMPLIR') > -1 || location.hostname !== 'cap-naturalisation.fr';
+  }
+  function send(name) {
+    var gc = window.goatcounter;
+    if (gc && gc.count) gc.count({ path: 'evt/' + name, title: name, event: true });
+    else queue.push(name);
+  }
+  window.capEvent = function (name) { if (!off()) send(name); };
+  if (off()) return;
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://gc.zgo.at/count.js';
+  s.setAttribute('data-goatcounter', 'https://' + GC_CODE + '.goatcounter.com/count');
+  s.onload = function () { var q = queue; queue = []; q.forEach(send); };
+  (document.head || document.documentElement).appendChild(s);
+})();
+
 (function () {
   'use strict';
   var IG_URL = 'https://www.instagram.com/cap_naturalisation/';

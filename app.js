@@ -196,10 +196,18 @@ function initHomeTicker(){
   };
   later(show,1200);
 }
+// Événements relayés à GoatCounter (mesure sans cookie) : seulement les étapes clés
+var GC_EVENTS={quiz_start:'quiz_type',quiz_complete:'quiz_type',parcours_start:'p',module_valide:'m',examen_blanc_fin:'res',oral_practice_start:'',pwa_installed:'',donate_click:'',instagram_click:'',whatsapp_share:''};
 function trackEvent(name,params){
   try{
     if(typeof gtag==='function')gtag('event',name,params||{});
   }catch(e){ /* GA indisponible (bloqueur de pub, etc.) : on ignore */ }
+  try{
+    if(GC_EVENTS.hasOwnProperty(name)&&window.capEvent){
+      var k=GC_EVENTS[name],v=k&&params?params[k]:'';
+      window.capEvent(name+(v?'-'+v:''));
+    }
+  }catch(e){}
 }
 var PAGES={"home": "./", "aide": "comment-utiliser.html", "quiz": "quiz-naturalisation.html", "theme-quiz": "quiz-par-theme.html", "oral": "entrainement-oral.html", "revision": "revision-naturalisation.html", "interview": "entretien-naturalisation.html", "prefecture": "questions-par-prefecture.html", "favoris": "mes-favoris.html", "dashboard": "mon-bilan.html", "mon-entretien": "jour-j.html", "examen-civique": "examen-civique.html", "examen-csp": "examen-civique-csp.html", "examen-cr": "examen-civique-cr.html", "civique-quiz": "quiz-examen-civique.html", "livret": "livret-citoyen.html"};
 function currentView(){return document.body.getAttribute('data-view')||'home';}

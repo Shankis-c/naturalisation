@@ -2,7 +2,7 @@
    - Précharge les pages et les données pour que le site fonctionne sans connexion.
    - Réseau d'abord (contenu toujours à jour), avec repli sur le cache si le réseau est absent ou trop lent.
    Pour forcer le renouvellement du cache chez tous les utilisateurs, changez le numéro de version ci-dessous. */
-const CACHE = 'cap-naturalisation-v6';
+const CACHE = 'cap-naturalisation-v7';
 const NETWORK_TIMEOUT = 4000; // ms : au-delà, on sert la version en cache
 const PRECACHE = [
   './', 'index.html', 'parcours-naturalisation.html', 'appli/app.css', 'appli/lecons.js', 'appli/parcours.js', 'appli/moteur.js', 'comment-utiliser.html', 'quiz-naturalisation.html', 'livret-citoyen.html', 'livret.js', 'appli/accueil.js', 'test-nationalite-francaise.html', 'quiz-par-theme.html',
