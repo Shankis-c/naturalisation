@@ -28,24 +28,28 @@
   (document.head || document.documentElement).appendChild(s);
 })();
 
-/* Avis des utilisateurs : carte « Donner mon avis » affichée aux moments de réussite
-   (examen blanc réussi, module validé, quiz ≥ 80 %), puis au retour quelques semaines après.
-   Une seule fois par session ; « Plus tard » = pas avant 14 jours ; « Donner mon avis » = plus jamais. */
+/* Avis des utilisateurs : note en étoiles directement dans le site (1 clic), puis un mot facultatif.
+   Affichée aux moments de réussite (examen blanc réussi, module validé, quiz ≥ 80 %), puis au retour
+   quelques semaines après. Les réponses partent dans le Google Forms (une seule réponse par avis).
+   Une seule fois par session ; « Plus tard » = pas avant 14 jours ; avis envoyé = plus jamais. */
 (function () {
   'use strict';
-  var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfl4qwAHJAb1NtKptno8hDg8awD9H5pT-ZP1Ku0gnUteLF5pg/viewform';
-  var KEY = 'cap_avis';            // {s:'done'|'later', t:timestamp}
-  var WIN = 'cap_avis_win';        // date de la première réussite
+  var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfl4qwAHJAb1NtKptno8hDg8awD9H5pT-ZP1Ku0gnUteLF5pg/formResponse';
+  var F = { note: 'entry.267271126', etape: 'entry.900087255', aide: 'entry.1542828', texte: 'entry.1424159142', nom: 'entry.1803611119', accord: 'entry.1457450491' };
+  var ACCORD_OUI = 'Oui, vous pouvez publier mon avis';
+  var ETAPES = ['Examen civique réussi', 'Entretien passé', 'Naturalisation obtenue', 'Toujours en préparation'];
+  var KEY = 'cap_avis', WIN = 'cap_avis_win';
   var LATER_MS = 14 * 24 * 3600 * 1000, BACK_MS = 21 * 24 * 3600 * 1000;
   var TXT = {
-    examen: ['Examen blanc réussi, bravo ! 🎉', 'Ton avis aiderait d’autres candidats à se lancer. Ça prend 1 minute.', 'Donner mon avis ⭐'],
-    module: ['Module validé, bravo !', 'Le parcours te plaît ? Dis-le en 1 minute, ça aide les autres candidats.', 'Donner mon avis ⭐'],
-    quiz:   ['Beau score ! 👏', 'Cap Naturalisation vous aide dans votre préparation ? Votre avis compte (1 minute).', 'Donner mon avis ⭐'],
-    retour: ['Avez-vous passé votre examen civique ?', 'Si vous avez réussi, votre témoignage motivera ceux qui préparent leur naturalisation.', 'Oui, je donne mon avis ⭐']
+    examen: ['Examen blanc réussi, bravo ! 🎉', 'Que pensez-vous de Cap Naturalisation ? Un clic suffit.'],
+    module: ['Module validé, bravo !', 'Le parcours vous plaît ? Notez-le en un clic.'],
+    quiz:   ['Beau score, bravo !', 'Cap Naturalisation vous aide ? Notez-le en un clic.'],
+    retour: ['Avez-vous passé votre examen ?', 'Notez Cap Naturalisation : votre avis aide les autres candidats.'],
+    lien:   ['Votre avis compte', 'Notez Cap Naturalisation en un clic.']
   };
   function get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  function ev(n, ctx) { try { if (window.trackEvent) window.trackEvent(n, { ctx: ctx }); } catch (e) {} }
+  function ev(n, ctx) { try { if (window.capEvent) window.capEvent(n + (ctx ? '-' + ctx : '')); } catch (e) {} }
   function allowed() {
     var a = get(KEY);
     if (a && a.s === 'done') return false;
@@ -53,34 +57,101 @@
     try { if (sessionStorage.getItem('cap_avis_seen')) return false; } catch (e) {}
     return true;
   }
+  function post(data) {
+    var p = new URLSearchParams();
+    Object.keys(data).forEach(function (k) { var v = data[k]; if (Array.isArray(v)) v.forEach(function (x) { p.append(k, x); }); else if (v) p.append(k, v); });
+    try { if (navigator.sendBeacon && navigator.sendBeacon(FORM, p)) return; } catch (e) {}
+    try { fetch(FORM, { method: 'POST', mode: 'no-cors', body: p, keepalive: true }); } catch (e) {}
+  }
   function css() {
     if (document.getElementById('avis-css')) return;
     var s = document.createElement('style'); s.id = 'avis-css';
-    s.textContent = '.avis-card{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:9999;width:min(92vw,420px);box-sizing:border-box;background:#fff;color:#0d2b5e;border-radius:18px;padding:18px 18px 16px;box-shadow:0 18px 50px -12px rgba(13,43,94,.45);border-top:5px solid #c1121f;font-family:"Figtree",system-ui,sans-serif;transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}' +
-      '.avis-card.on{transform:translate(-50%,0)}.avis-card h2{margin:0 0 6px;font-size:1.08rem;line-height:1.25}.avis-card p{margin:0 0 12px;font-size:.95rem;line-height:1.4;color:#334155}' +
-      '.avis-card .stars{color:#f5a524;letter-spacing:2px;font-size:1.1rem;margin-bottom:6px}.avis-card .row{display:flex;gap:10px;flex-wrap:wrap}' +
-      '.avis-card a,.avis-card button{font:inherit;font-weight:700;border-radius:12px;padding:10px 14px;cursor:pointer;text-decoration:none;border:2px solid #0d2b5e}' +
-      '.avis-card a{background:#0d2b5e;color:#fff;flex:1;text-align:center}.avis-card button{background:#fff;color:#0d2b5e}' +
-      '.avis-card .x{position:absolute;top:8px;right:10px;border:0;padding:4px 8px;font-size:1.2rem;line-height:1;background:none}' +
-      ':root[data-theme=dark] .avis-card{background:#16213a;color:#fff}:root[data-theme=dark] .avis-card p{color:#cbd5e1}:root[data-theme=dark] .avis-card button{background:transparent;color:#fff;border-color:#fff}' +
-      '.avis-card.above-nav{bottom:calc(86px + env(safe-area-inset-bottom))}@media (prefers-reduced-motion:reduce){.avis-card{transition:none}}';
+    s.textContent = '.avis-card{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:9999;width:min(92vw,420px);max-height:calc(100vh - 40px);overflow:auto;box-sizing:border-box;background:#fff;color:#0d2b5e;border-radius:18px;padding:18px 18px 16px;box-shadow:0 18px 50px -12px rgba(13,43,94,.45);border-top:5px solid #c1121f;font-family:"Figtree",system-ui,sans-serif;transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}' +
+      '.avis-card.on{transform:translate(-50%,0)}.avis-card.above-nav{bottom:calc(86px + env(safe-area-inset-bottom))}' +
+      '.avis-card h2{margin:0 0 6px;font-size:1.08rem;line-height:1.25;padding-right:22px}.avis-card p{margin:0 0 10px;font-size:.95rem;line-height:1.4;color:#334155}' +
+      '.avis-stars{display:flex;gap:6px;justify-content:center;margin:6px 0 10px}.avis-stars button{font-size:2.1rem;line-height:1;background:none;border:0;padding:2px 4px;color:#cbd5e1;cursor:pointer;transition:transform .12s}' +
+      '.avis-stars.small{margin:0 0 4px}.avis-stars.small button{font-size:1.4rem;cursor:default}.avis-stars button.lit{color:#f5a524}.avis-stars button:hover{transform:scale(1.15)}' +
+      '.avis-card textarea,.avis-card input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:.95rem;border:1.5px solid #d3dae6;border-radius:10px;padding:8px 10px;margin:0 0 8px;color:#0d1b2e;background:#fff}' +
+      '.avis-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.avis-chips button{font:inherit;font-size:.82rem;font-weight:600;border:1.5px solid #d3dae6;background:#fff;color:#0d2b5e;border-radius:999px;padding:5px 10px;cursor:pointer}.avis-chips button.on{background:#0d2b5e;color:#fff;border-color:#0d2b5e}' +
+      '.avis-card label{display:flex;gap:8px;align-items:flex-start;font-size:.86rem;color:#334155;margin:0 0 10px}' +
+      '.avis-card .row{display:flex;gap:10px;flex-wrap:wrap}.avis-card .row button{font:inherit;font-weight:700;border-radius:12px;padding:10px 14px;cursor:pointer;border:2px solid #0d2b5e;background:#fff;color:#0d2b5e}' +
+      '.avis-card .row .go{background:#0d2b5e;color:#fff;flex:1}.avis-card .x{position:absolute;top:8px;right:10px;border:0;padding:4px 8px;font-size:1.2rem;line-height:1;background:none;color:inherit;cursor:pointer}' +
+      '.avis-card small{display:block;color:#64748b;font-size:.75rem;margin-top:8px}' +
+      ':root[data-theme=dark] .avis-card{background:#16213a;color:#fff}:root[data-theme=dark] .avis-card p,:root[data-theme=dark] .avis-card label{color:#cbd5e1}:root[data-theme=dark] .avis-card textarea,:root[data-theme=dark] .avis-card input[type=text]{background:#0f172a;color:#fff;border-color:#334155}:root[data-theme=dark] .avis-card .row button,:root[data-theme=dark] .avis-chips button{background:transparent;color:#fff;border-color:#64748b}' +
+      '@media (prefers-reduced-motion:reduce){.avis-card{transition:none}}';
     document.head.appendChild(s);
   }
-  function show(ctx) {
-    if (!allowed() || document.querySelector('.avis-card')) return;
+  function show(ctx, force) {
+    if ((!force && !allowed()) || document.querySelector('.avis-card')) return;
     try { sessionStorage.setItem('cap_avis_seen', '1'); } catch (e) {}
     css();
-    var t = TXT[ctx] || TXT.quiz, d = document.createElement('div');
+    var t = TXT[ctx] || TXT.quiz, d = document.createElement('div'), note = 0, sent = false;
     var nav = document.querySelector('.bottom-nav');
-    d.className = 'avis-card' + (nav && getComputedStyle(nav).display !== 'none' && nav.getBoundingClientRect().height > 0 && !document.body.classList.contains('quiz-focus') ? ' above-nav' : ''); d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Donner mon avis');
-    d.innerHTML = '<button type="button" class="x" aria-label="Fermer">×</button><div class="stars" aria-hidden="true">★★★★★</div><h2></h2><p></p>' +
-      '<div class="row"><a target="_blank" rel="noopener"></a><button type="button" class="later">' + (ctx === 'retour' ? 'Pas encore' : 'Plus tard') + '</button></div>';
-    d.querySelector('h2').textContent = t[0]; d.querySelector('p').textContent = t[1];
-    var a = d.querySelector('a'); a.textContent = t[2]; a.href = FORM;
-    function close(v) { set(KEY, { s: v, t: Date.now() }); d.classList.remove('on'); setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 400); }
-    a.onclick = function () { ev('avis_click', ctx); close('done'); };
-    d.querySelector('.later').onclick = function () { ev('avis_later', ctx); close('later'); };
-    d.querySelector('.x').onclick = function () { close('later'); };
+    d.className = 'avis-card' + (nav && getComputedStyle(nav).display !== 'none' && nav.getBoundingClientRect().height > 0 && !document.body.classList.contains('quiz-focus') ? ' above-nav' : '');
+    d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Noter Cap Naturalisation');
+    function close(state) {
+      set(KEY, { s: state, t: Date.now() });
+      window.removeEventListener('pagehide', flush);
+      d.classList.remove('on'); setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 400);
+    }
+    // envoie la note (et le reste s'il a été rempli) une seule fois
+    function send(extra) {
+      if (sent || !note) return; sent = true;
+      var data = {}; data[F.note] = String(note);
+      if (extra) for (var k in extra) data[k] = extra[k];
+      post(data);
+    }
+    function flush() { send(); }
+    function step1() {
+      d.innerHTML = '<button type="button" class="x" aria-label="Fermer">×</button><h2></h2><p></p><div class="avis-stars" role="radiogroup" aria-label="Note sur 5"></div><div class="row"><button type="button" class="later">Plus tard</button></div>';
+      d.querySelector('h2').textContent = t[0]; d.querySelector('p').textContent = t[1];
+      var box = d.querySelector('.avis-stars');
+      for (var i = 1; i <= 5; i++) (function (n) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = '★';
+        b.setAttribute('aria-label', n + ' étoile' + (n > 1 ? 's' : ''));
+        b.onmouseenter = function () { [].forEach.call(box.children, function (c, j) { c.classList.toggle('lit', j < n); }); };
+        b.onclick = function () { note = n; ev('note', String(n)); window.addEventListener('pagehide', flush); step2(); };
+        box.appendChild(b);
+      })(i);
+      box.onmouseleave = function () { [].forEach.call(box.children, function (c) { c.classList.remove('lit'); }); };
+      d.querySelector('.later').onclick = function () { ev('avis_later', ctx); close('later'); };
+      d.querySelector('.x').onclick = function () { close('later'); };
+    }
+    function step2() {
+      var good = note >= 4, etape = '';
+      d.innerHTML = '<button type="button" class="x" aria-label="Fermer">×</button><div class="avis-stars small" aria-hidden="true">' + new Array(6).join('★').split('').map(function (s, j) { return '<button type="button" tabindex="-1" class="' + (j < note ? 'lit' : '') + '">★</button>'; }).join('') + '</div>' +
+        '<h2>' + (good ? 'Merci ! Un mot pour les autres candidats ?' : 'Merci. Que pourrait-on améliorer ?') + '</h2>' +
+        (good ? '<div class="avis-chips" aria-label="Où en êtes-vous ?"></div>' : '') +
+        '<textarea rows="2" maxlength="600" placeholder="' + (good ? 'Ce qui vous a aidé… (facultatif)' : 'Votre suggestion… (facultatif)') + '"></textarea>' +
+        (good ? '<input type="text" maxlength="60" placeholder="Prénom ou initiale, ville (facultatif)"><label><input type="checkbox"> J’accepte que mon avis soit publié sur le site</label>' : '') +
+        '<div class="row"><button type="button" class="go">Envoyer</button><button type="button" class="skip">Passer</button></div>' +
+        '<small>Votre note est comptée même si vous passez cette étape.</small>';
+      if (good) {
+        var chips = d.querySelector('.avis-chips');
+        ETAPES.forEach(function (e) { var b = document.createElement('button'); b.type = 'button'; b.textContent = e; b.onclick = function () { etape = etape === e ? '' : e; [].forEach.call(chips.children, function (c) { c.classList.toggle('on', c.textContent === etape); }); }; chips.appendChild(b); });
+      }
+      function finish(withText) {
+        var x = {};
+        if (withText) {
+          var tx = d.querySelector('textarea').value.trim();
+          if (tx) x[F.texte] = tx;
+          if (good) {
+            var nm = d.querySelector('input[type=text]').value.trim(); if (nm) x[F.nom] = nm;
+            if (etape) x[F.etape] = etape;
+            if (d.querySelector('input[type=checkbox]').checked) x[F.accord] = ACCORD_OUI;
+          }
+          if (tx) ev('avis_texte', good ? 'positif' : 'amelioration');
+        }
+        send(x);
+        d.innerHTML = '<h2>Merci pour votre avis ! 🇫🇷</h2><p>Il aide Cap Naturalisation à s’améliorer et encourage les autres candidats.</p>';
+        setTimeout(function () { close('done'); }, 2200);
+      }
+      d.querySelector('.go').onclick = function () { finish(true); };
+      d.querySelector('.skip').onclick = function () { finish(false); };
+      d.querySelector('.x').onclick = function () { finish(false); };
+      var ta = d.querySelector('textarea'); if (ta) ta.focus({ preventScroll: true });
+    }
+    step1();
     document.body.appendChild(d);
     requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add('on'); }); });
     ev('avis_show', ctx);
@@ -90,10 +161,18 @@
     if (!get(WIN)) set(WIN, Date.now());
     setTimeout(function () { show(ctx); }, 1500);
   };
-  // retour quelques semaines après une première réussite
+  // accès permanent (ex. lien « Noter le site ») : ignore la limite de session
+  window.capNoter = function () { try { sessionStorage.removeItem('cap_avis_seen'); } catch (e) {} show('lien', true); };
   document.addEventListener('DOMContentLoaded', function () {
     var w = get(WIN);
     if (w && Date.now() - w > BACK_MS) setTimeout(function () { show('retour'); }, 6000);
+    var host = document.querySelector('.sf-share') || document.querySelector('.foot-links');
+    if (host) {
+      var l = document.createElement('a'); l.href = '#'; l.setAttribute('data-noter', '1'); l.textContent = '★ Noter le site';
+      l.style.cssText = 'display:inline-block;font-weight:700;margin:' + (host.classList.contains('sf-share') ? '10px 0 0' : '0') + ';color:inherit';
+      if (host.classList.contains('sf-share')) host.parentNode.insertBefore(l, host.nextSibling); else host.appendChild(l);
+    }
+    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-noter]'); if (a) { e.preventDefault(); window.capNoter(); } });
   });
 })();
 
